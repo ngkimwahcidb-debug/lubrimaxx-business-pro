@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUBRIMAXX BUSINESS PRO — HQ · Rakan Bengkel · Pengguna · Affiliate B2B</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Tema Gelap (Pilihan melalui butang Mod Gelap) */
+    body.dark-mode {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    body.dark-mode .surface-card {
+      background-color: #111827 !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .surface-soft {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .surface-header {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .txt-main { color: #f8fafc !important; }
+    body.dark-mode .txt-muted { color: #cbd5e1 !important; }
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode table thead {
+      background-color: #1e293b !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark-mode table tbody tr {
+      border-color: #334155 !important;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printModal, #printModal * { visibility: visible !important; }
+      #printModal {
+        position: absolute !important; left: 0 !important; top: 0 !important;
+        width: 100% !important; background: #ffffff !important; padding: 0 !important;
+      }
+      #printModalInner { box-shadow: none !important; border: none !important; max-width: 100% !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+
+  <!-- HEADER & PENUKAR 3 PERANAN -->
+  <header class="surface-header sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shadow font-black text-lg shrink-0">
+            <i class="fa-solid fa-oil-can"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="txt-main text-base sm:text-lg font-black tracking-tight text-slate-900 leading-none">
+                LUBRIMAXX <span class="text-amber-600">BUSINESS PRO</span>
+              </h1>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-extrabold">
+                V4.2 LIVE
+              </span>
+            </div>
+            <p class="txt-muted text-xs text-slate-600 mt-0.5">
+              HQ → Rakan Bengkel → Pengguna · Cabutan Bertuah · Affiliate B2B (5%/3%) · Google Sheets
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleTheme()" id="themeToggleBtn"
+            class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 text-xs font-bold shadow-sm hover:opacity-90 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-moon"></i> <span>Mod Gelap</span>
+          </button>
+          <button type="button" onclick="jumpToSheets()"
+            class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-table"></i> <span class="hidden sm:inline">Google Sheets</span>
+          </button>
+          <button type="button" onclick="openResetModal()"
+            class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-red-100 text-slate-800 hover:text-red-700 text-xs font-bold transition">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 PERANAN UTAMA -->
+      <div class="pt-3 flex items-center gap-2 overflow-x-auto no-scrollbar" id="roleBar"></div>
+    </div>
+  </header>
+
+  <!-- RUANG KERJA UTAMA -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row">
+    <aside class="surface-header hidden lg:flex lg:w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-4 gap-1.5" id="desktopNav"></aside>
+    <main class="flex-1 p-3 sm:p-6 pb-24 lg:pb-10 overflow-x-hidden" id="mainArea"></main>
+  </div>
+
+  <!-- NAVIGASI BAWAH TELEFON -->
+  <nav class="surface-header lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-2 py-1.5 shadow-lg" id="mobileNav"></nav>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toastBox" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- MODAL CETAK DO / INVOIS / RESIT -->
+  <div id="printModal" class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-900/75 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
+    <div id="printModalInner" class="bg-white text-slate-900 rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto border border-slate-300">
+      <div class="no-print bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <i class="fa-solid fa-print text-amber-400"></i>
+          <span id="printTitle">Pratonton Dokumen Rasmi</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">
+            <i class="fa-solid fa-print mr-1"></i> Cetak / PDF
+          </button>
+          <button type="button" onclick="closePrintModal()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">
+            Tutup
+          </button>
+        </div>
+      </div>
+      <div id="printBody" class="p-6 sm:p-8 bg-white text-slate-900"></div>
+    </div>
+  </div>
+
+  <!-- MODAL SAHKAN BAYARAN INVOIS HQ -->
+  <div id="payModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
+    <div class="surface-card bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="txt-main text-base font-extrabold text-slate-900 mb-1">
+        <i class="fa-solid fa-receipt text-emerald-600 mr-1.5"></i> Sahkan Bayaran → Jana Resit HQ
+      </h3>
+      <p id="payModalDesc" class="txt-muted text-xs text-slate-600 mb-4"></p>
+      <form onsubmit="confirmHQPayment(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="payOrderId" />
+        <div>
+          <label class="block font-bold mb-1">Kaedah Pembayaran</label>
+          <select id="payMethod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white">
+            <option value="Online Transfer (FPX/IBG)">Online Transfer (FPX / IBG)</option>
+            <option value="DuitNow QR / Instant">DuitNow QR / Instant</option>
+            <option value="Tunai (COD)">Tunai (COD)</option>
+            <option value="Cek Syarikat">Cek Syarikat</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">No. Rujukan Bank / Resit</label>
+          <input id="payRef" type="text" required placeholder="cth: MBB-20261207-8812" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-mono" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closePayModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+            Sahkan Bayaran & Keluarkan Resit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL RESET DATA -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
+    <div class="surface-card bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="txt-main text-base font-extrabold text-slate-900 mb-2">Reset Data Demo?</h3>
+      <p class="txt-muted text-xs text-slate-600 mb-5">
+        Semua rekod tempatan akan dipulihkan kepada data sampel asal (URL Google Sheets anda dikekalkan).
+      </p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">Batal</button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KAMERA PENGIMBAS QR -->
+  <div id="qrCameraModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+    <div class="surface-card bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="txt-main text-sm font-black text-slate-900">
+          <i class="fa-solid fa-camera text-amber-600 mr-1.5"></i> Imbas Kod QR Botol LUBRIMAXX
+        </h3>
+        <button type="button" onclick="closeQRCameraScanner()" class="px-3 py-1 rounded-lg bg-slate-200 text-slate-800 text-xs font-bold">Tutup</button>
+      </div>
+      <div id="qrReaderBox" class="w-full rounded-xl overflow-hidden border-2 border-amber-400 bg-slate-950 min-h-[240px]"></div>
+      <p id="qrCameraStatus" class="txt-muted text-[11px] text-center text-slate-600">
+        Halakan kamera ke kod QR pada botol minyak pelincir anda.
+      </p>
+      <div class="border-t border-slate-200 pt-3 flex flex-col gap-2 text-xs">
+        <label class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-center cursor-pointer border border-slate-300">
+          <i class="fa-solid fa-image mr-1"></i> Atau Pilih Gambar QR dari Galeri
+          <input type="file" accept="image/*" onchange="scanQRFromImageFile(this)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * LUBRIMAXX BUSINESS PRO V4.2 — COMPLETE SINGLE-FILE ENGINE
+     *************************************************************************/
+    const DB_KEY = 'LUBRIMAXX_V4_FULL_DB';
+    const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxmOezvf5kKls6VnBCcUmV-2ZtXq9cH-pJRlG3Nb89hozbhrnfv0KemXrYA8YjR4Q/exec';
+
+    const PRODUCTS = [
+      { id: 'SKU-5W40-4L', name: 'LUBRIMAXX Pro 5W-40 Full Synthetic (4L)', short: '5W-40 (4L)', liter: 4, perBox: 4, priceBottle: 145, retailPrice: 185 },
+      { id: 'SKU-10W40-4L', name: 'LUBRIMAXX Semi-Syn 10W-40 API SP (4L)', short: '10W-40 (4L)', liter: 4, perBox: 4, priceBottle: 95, retailPrice: 125 },
+      { id: 'SKU-0W20-4L', name: 'LUBRIMAXX Eco 0W-20 Hybrid Shield (4L)', short: '0W-20 (4L)', liter: 4, perBox: 4, priceBottle: 155, retailPrice: 195 },
+      { id: 'SKU-15W40-7L', name: 'LUBRIMAXX Turbo Diesel 15W-40 CI-4 (7L)', short: '15W-40 (7L)', liter: 7, perBox: 3, priceBottle: 165, retailPrice: 210 }
+    ];
+
+    const PRIZE_CATEGORIES = [
+      { id: 'PRIZE-UMRAH', label: 'Hadiah Utama — Pakej Umrah 2027', quota: 1, badgeColor: 'amber' },
+      { id: 'PRIZE-PHONE', label: 'Hadiah Kedua — Telefon Pintar', quota: 1, badgeColor: 'cyan' },
+      { id: 'PRIZE-CASH100', label: 'Hadiah Saguhati — Wang Tunai RM 100', quota: 20, badgeColor: 'emerald' }
+    ];
+
+    const STATES = [
+      'Selangor', 'W.P. Kuala Lumpur', 'Johor', 'Pulau Pinang', 'Perak',
+      'Pahang', 'Melaka', 'Negeri Sembilan', 'Kedah', 'Kelantan',
+      'Terengganu', 'Sabah', 'Sarawak'
+    ];
+
+    const ROLES = [
+      { id: 'hq', label: '1. HQ / Admin', icon: 'fa-building-shield', activeCls: 'bg-amber-500 text-slate-950 shadow' },
+      { id: 'bengkel', label: '2. Rakan Bengkel', icon: 'fa-wrench', activeCls: 'bg-cyan-600 text-white shadow' },
+      { id: 'pengguna', label: '3. Pengguna', icon: 'fa-user-check', activeCls: 'bg-emerald-600 text-white shadow' }
+    ];
+
+    const MENUS = {
+      hq: [
+        { id: 'simulasi', label: 'Simulasi E2E (1-Klik)', icon: 'fa-play-circle' },
+        { id: 'bengkel', label: 'Daftar & Direktori Bengkel', icon: 'fa-store' },
+        { id: 'kotak', label: 'Daftar Kotak (SKU)', icon: 'fa-boxes-stacked' },
+        { id: 'order', label: 'Order & Scan (DO + Invois)', icon: 'fa-qrcode' },
+        { id: 'cabutan', label: 'Cabutan Bertuah', icon: 'fa-trophy' },
+        { id: 'afiliat', label: 'Lead & Komisen (5%/3%)', icon: 'fa-coins' },
+        { id: 'sheets', label: 'Jejak Botol & Sheets', icon: 'fa-table' }
+      ],
+      bengkel: [
+        { id: 'stok', label: 'Terima DO & Stok', icon: 'fa-warehouse' },
+        { id: 'jual', label: 'Rekod Jualan & Resit', icon: 'fa-cash-register' },
+        { id: 'afiliat', label: 'Program Afiliat (5%/3%)', icon: 'fa-handshake' },
+        { id: 'profil', label: 'Profil Kedai', icon: 'fa-store' }
+      ],
+      pengguna: [
+        { id: 'cari', label: 'Cari Bengkel & Stok', icon: 'fa-map-location-dot' },
+        { id: 'umrah', label: 'Daftar Belian, Servis & Umrah', icon: 'fa-qrcode' },
+        { id: 'tiket', label: 'Tiket & Cabutan Umrah', icon: 'fa-kaaba' },
+        { id: 'mohon', label: 'Mohon Rakan Bengkel', icon: 'fa-file-signature' },
+        { id: 'afiliat', label: 'Program Afiliat (5%/3%)', icon: 'fa-handshake' }
+      ]
+    };
+
+    const INCENTIVES = [
+      'Pinjaman Mesin Printer Sticker Servis PERCUMA (bersyarat)',
+      'Aplikasi Pengurusan Rekod Servis Pelanggan PERCUMA',
+      'Pengesanan Stok & Jualan QR + No. SIRIM Unik',
+      'Program Cabutan Bertuah Pelanggan (Umrah 2027)',
+      'Peringatan Servis Kenderaan Automatik'
+    ];
+
+    function seedDB() {
+      return {
+        workshops: [
+          {
+            id: 'WS-01', name: 'Bengkel Pro Auto Shah Alam', owner: 'En. Kamal Razak', ssm: 'SA0491822-K',
+            phone: '012-345 6789', email: 'proauto.sa@gmail.com', state: 'Selangor', city: 'Shah Alam',
+            address: 'No. 18, Jalan Kristal K7/K, Seksyen 7, 40000 Shah Alam', hours: 'Isnin - Sabtu (9:00 PG - 6:30 PTG)',
+            mapsUrl: 'https://maps.google.com/?q=Seksyen+7+Shah+Alam', affCode: 'AFF-BKL-882', referredByCode: '',
+            printerLoan: true, status: 'Aktif', purchaseCount: 1, commissionBalance: 87.00, commissionTotal: 87.00,
+            salesCommission: 30, salesPoints: 200
+          },
+          {
+            id: 'WS-02', name: 'Maju Jaya Workshop Cheras', owner: 'En. Faizal Hakim', ssm: '002918273-M',
+            phone: '019-887 1122', email: 'majujaya.cheras@gmail.com', state: 'W.P. Kuala Lumpur', city: 'Cheras',
+            address: 'No. 42, Jalan Tun Perak 2, Taman Tun Perak, Cheras', hours: 'Isnin - Ahad (9:00 PG - 7:00 PTG)',
+            mapsUrl: 'https://maps.google.com/?q=Cheras+Kuala+Lumpur', affCode: 'AFF-BKL-905', referredByCode: 'AFF-BKL-882',
+            printerLoan: true, status: 'Aktif', purchaseCount: 1, commissionBalance: 0, commissionTotal: 0,
+            salesCommission: 15, salesPoints: 100
+          },
+          {
+            id: 'WS-03', name: 'Kajang Pro Service Centre', owner: 'En. Hafizuddin', ssm: 'SA0551920-V',
+            phone: '012-774 2210', email: 'kajangpro@gmail.com', state: 'Selangor', city: 'Kajang',
+            address: 'No. 9, Jalan Reko Sentral 4, 43000 Kajang', hours: 'Isnin - Sabtu (9:00 PG - 6:00 PTG)',
+            mapsUrl: 'https://maps.google.com/?q=Kajang+Selangor', affCode: 'AFF-BKL-918', referredByCode: 'AFF-BKL-882',
+            printerLoan: false, status: 'Menunggu Kelulusan', purchaseCount: 0, commissionBalance: 0, commissionTotal: 0,
+            salesCommission: 0, salesPoints: 0
+          }
+        ],
+        boxStock: [
+          { id: 'BOX-001', date: '05 Dis 2026, 09:00', sku: 'SKU-5W40-4L', boxes: 10, perBox: 4, totalBottles: 40, remainBottles: 36, batch: 'BATCH-26A' },
+          { id: 'BOX-002', date: '05 Dis 2026, 09:15', sku: 'SKU-15W40-7L', boxes: 8, perBox: 3, totalBottles: 24, remainBottles: 21, batch: 'BATCH-26B' },
+          { id: 'BOX-003', date: '06 Dis 2026, 10:00', sku: 'SKU-10W40-4L', boxes: 12, perBox: 4, totalBottles: 48, remainBottles: 48, batch: 'BATCH-26C' }
+        ],
+        orders: [
+          {
+            id: 'ORD-2026-001', doId: 'DO-2026-001', invId: 'INV-HQ-2026-001', receiptId: 'RES-HQ-2026-001',
+            workshopId: 'WS-02', sku: 'SKU-5W40-4L', boxes: 1, targetBottles: 4,
+            scannedBottles: [
+              { qr: 'QR-LMX-1001', sirim: 'SRM-880001' },
+              { qr: 'QR-LMX-1002', sirim: 'SRM-880002' },
+              { qr: 'QR-LMX-1003', sirim: 'SRM-880003' },
+              { qr: 'QR-LMX-1004', sirim: 'SRM-880004' }
+            ],
+            amount: 580.00, doStatus: 'Diterima Bengkel', payStatus: 'Sudah Bayar',
+            payMethod: 'Online Transfer (FPX/IBG)', payRef: 'MBB-20261205-771', paidAt: '05 Dis 2026, 15:20',
+            createdAt: '05 Dis 2026, 11:00'
+          },
+          {
+            id: 'ORD-2026-002', doId: 'DO-2026-002', invId: 'INV-HQ-2026-002', receiptId: '',
+            workshopId: 'WS-01', sku: 'SKU-15W40-7L', boxes: 1, targetBottles: 3,
+            scannedBottles: [
+              { qr: 'QR-LMX-2001', sirim: 'SRM-990001' },
+              { qr: 'QR-LMX-2002', sirim: 'SRM-990002' },
+              { qr: 'QR-LMX-2003', sirim: 'SRM-990003' }
+            ],
+            amount: 495.00, doStatus: 'Dihantar ke Bengkel', payStatus: 'Belum Bayar',
+            payMethod: '', payRef: '', paidAt: '', createdAt: '06 Dis 2026, 14:30'
+          }
+        ],
+        bottles: [
+          {
+            qr: 'QR-LMX-1001', sirim: 'SRM-880001', sku: 'SKU-5W40-4L', doId: 'DO-2026-001', workshopId: 'WS-02',
+            status: 'Terjual & Disahkan',
+            customer: { name: 'Ahmad Farhan', phone: '013-665 4421', plate: 'WXY 4410', joinLuckyDraw: true, carModel: 'Perodua Myvi 1.5 AV', odometerKm: 84500 },
+            receiptNo: 'RES-BKL-001', receiptAttachment: '', ticketId: 'UMR-2027-0001', soldAt: '06 Dis 2026, 10:15'
+          },
+          { qr: 'QR-LMX-1002', sirim: 'SRM-880002', sku: 'SKU-5W40-4L', doId: 'DO-2026-001', workshopId: 'WS-02', status: 'Di Bengkel', customer: null, receiptNo: '', receiptAttachment: '', ticketId: '', soldAt: '' },
+          { qr: 'QR-LMX-1003', sirim: 'SRM-880003', sku: 'SKU-5W40-4L', doId: 'DO-2026-001', workshopId: 'WS-02', status: 'Di Bengkel', customer: null, receiptNo: '', receiptAttachment: '', ticketId: '', soldAt: '' },
+          { qr: 'QR-LMX-1004', sirim: 'SRM-880004', sku: 'SKU-5W40-4L', doId: 'DO-2026-001', workshopId: 'WS-02', status: 'Di Bengkel', customer: null, receiptNo: '', receiptAttachment: '', ticketId: '', soldAt: '' },
+          { qr: 'QR-LMX-2001', sirim: 'SRM-990001', sku: 'SKU-15W40-7L', doId: 'DO-2026-002', workshopId: 'WS-01', status: 'Dalam DO ke Bengkel', customer: null, receiptNo: '', receiptAttachment: '', ticketId: '', soldAt: '' },
+          { qr: 'QR-LMX-2002', sirim: 'SRM-990002', sku: 'SKU-15W40-7L', doId: 'DO-2026-002', workshopId: 'WS-01', status: 'Dalam DO ke Bengkel', customer: null, receiptNo: '', receiptAttachment: '', ticketId: '', soldAt: '' },
+          { qr: 'QR-LMX-2003', sirim: 'SRM-990003', sku: 'SKU-15W40-7L', doId: 'DO-2026-002', workshopId: 'WS-01', status: 'Dalam DO ke Bengkel', customer: null, receiptNo: '', receiptAttachment: '', ticketId: '', soldAt: '' }
+        ],
+        serviceRecords: [
+          {
+            id: 'SRV-2026-001', date: '06 Dis 2026, 10:25', qr: 'QR-LMX-1001', sirim: 'SRM-880001',
+            sku: 'SKU-5W40-4L', quantity: 1, workshopName: 'Maju Jaya Workshop Cheras', receiptNo: 'RES-BKL-001',
+            customerName: 'Ahmad Farhan', phone: '013-665 4421', joinLuckyDraw: true,
+            plate: 'WXY 4410', odometerKm: 84500, carModel: 'Perodua Myvi 1.5 AV'
+          }
+        ],
+        tickets: [
+          { id: 'UMR-2027-0001', qr: 'QR-LMX-1001', sirim: 'SRM-880001', name: 'Ahmad Farhan', phone: '013-665 4421', plate: 'WXY 4410', product: '5W-40 (4L)', date: '06 Dis 2026, 10:25', bonus: false }
+        ],
+        drawWinners: [],
+        consumerAffiliate: {
+          code: 'AFF-PLG-104', name: 'Ahmad Farhan', balance: 45.00, totalEarned: 45.00
+        },
+        affiliateLedger: [
+          { id: 'COM-001', date: '05 Dis 2026, 15:20', agentCode: 'AFF-BKL-882', agentName: 'Bengkel Pro Auto Shah Alam', workshopName: 'Maju Jaya Workshop Cheras', invId: 'INV-HQ-2026-001', type: 'Belian Pertama (5%)', amount: 580.00, rate: 5, commission: 29.00 }
+        ],
+        payouts: [
+          { id: 'PAY-001', date: '04 Dis 2026, 17:00', agentCode: 'AFF-BKL-882', agentName: 'Bengkel Pro Auto Shah Alam', amount: 50.00, bank: 'Maybank · 562106123456', status: 'Dibayar' }
+        ],
+        sheets: {
+          url: DEFAULT_WEBHOOK,
+          autoSync: true,
+          status: 'Sedia (URL Tertanam)'
+        }
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.workshops) && Array.isArray(parsed.orders)) {
+            if (!parsed.sheets) parsed.sheets = { url: DEFAULT_WEBHOOK, autoSync: true, status: 'Sedia' };
+            if (!Array.isArray(parsed.serviceRecords)) parsed.serviceRecords = [];
+            if (!Array.isArray(parsed.drawWinners)) parsed.drawWinners = [];
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return seedDB();
+    }
+
+    let db = loadDB();
+    let syncTimer = null;
+
+    let state = {
+      role: 'hq',
+      tab: { hq: 'simulasi', bengkel: 'stok', pengguna: 'cari' },
+      activeWorkshopId: 'WS-01',
+      editingWsId: null,
+      wsFilter: { q: '', state: 'Semua', status: 'Semua' },
+      orderDraft: { workshopId: 'WS-01', sku: 'SKU-5W40-4L', boxes: 1 },
+      activeScanOrderId: null,
+      simLog: [],
+      simLast: null,
+      locator: { q: '', state: 'Semua', sku: 'ALL', inStockOnly: false },
+      traceQ: '',
+      refFromUrl: '',
+      isSyncing: false,
+      drawSpinning: false,
+      drawPreviewText: '',
+      drawPrizeId: 'PRIZE-UMRAH',
+      drawLatestWinner: null,
+      claimForm: {
+        qrOrSerial: '',
+        sirim: '',
+        name: '',
+        phone: '',
+        joinLuckyDraw: 'Ya',
+        wantServiceRecord: true,
+        plate: '',
+        odometerKm: '',
+        carModel: '',
+        manualReceiptNo: '',
+        receiptFileName: ''
+      }
+    };
+
+    function saveDB(triggerSync = true) {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+      if (triggerSync && db.sheets && db.sheets.autoSync && db.sheets.url) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => pushSheets(true), 1200);
+      }
+    }
+
+    function nowStr() {
+      return new Date().toLocaleString('ms-MY', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function getProd(sku) { return PRODUCTS.find(p => p.id === sku) || PRODUCTS[0]; }
+    function getWs(id) { return db.workshops.find(w => w.id === id) || db.workshops[0]; }
+
+    function getHQRemainBottles(sku) {
+      return db.boxStock.filter(b => b.sku === sku).reduce((s, b) => s + b.remainBottles, 0);
+    }
+
+    function getWsStockCount(wsId, sku = 'ALL') {
+      return db.bottles.filter(b => b.workshopId === wsId && b.status === 'Di Bengkel' && (sku === 'ALL' || b.sku === sku)).length;
+    }
+
+    function toast(title, msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      const cls = {
+        success: 'bg-emerald-600 text-white border-emerald-700',
+        error: 'bg-red-600 text-white border-red-700',
+        warning: 'bg-amber-500 text-slate-950 border-amber-600',
+        info: 'bg-slate-900 text-white border-slate-700'
+      }[type] || 'bg-slate-900 text-white border-slate-700';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-xl border p-3.5 shadow-xl text-xs ${cls}`;
+      el.innerHTML = `<div class="font-extrabold">${title}</div><div class="opacity-95 mt-0.5">${msg}</div>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 250); }, 4000);
+    }
+
+    function copyText(text, label = 'Teks') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast('Disalin!', `${label} telah disalin.`, 'success');
+      } catch (e) {
+        toast('Gagal Salin', 'Sila salin secara manual.', 'error');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('LUBRIMAXX_THEME_V4', isDark ? 'dark' : 'light');
+      updateThemeBtn();
+    }
+
+    function updateThemeBtn() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      const isDark = document.body.classList.contains('dark-mode');
+      if (isDark) {
+        btn.className = 'px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5';
+        btn.innerHTML = '<i class="fa-solid fa-sun"></i> <span>Mod Cerah</span>';
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 text-xs font-bold shadow-sm transition flex items-center gap-1.5';
+        btn.innerHTML = '<i class="fa-solid fa-moon"></i> <span>Mod Gelap</span>';
+      }
+    }
+
+    function initThemeAndUrl() {
+      const saved = localStorage.getItem('LUBRIMAXX_THEME_V4') || 'light';
+      if (saved === 'dark') document.body.classList.add('dark-mode');
+      updateThemeBtn();
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get('ref');
+        if (ref) {
+          state.refFromUrl = ref.trim().toUpperCase();
+          state.role = 'pengguna';
+          state.tab.pengguna = 'mohon';
+        }
+      } catch (e) {}
+    }
+
+    function setRole(r) { state.role = r; render(); }
+    function setTab(t) { state.tab[state.role] = t; render(); }
+    function jumpToSheets() { state.role = 'hq'; state.tab.hq = 'sheets'; render(); }
+    function openResetModal() { const m = document.getElementById('resetModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeResetModal() { const m = document.getElementById('resetModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmReset() {
+      const u = (db.sheets && db.sheets.url) || DEFAULT_WEBHOOK;
+      db = seedDB();
+      db.sheets.url = u;
+      saveDB(false);
+      closeResetModal();
+      render();
+      toast('Data Dipulihkan', 'Semua data demo dikembalikan ke asal.', 'success');
+    }
+
+    function badge(text, color = 'slate') {
+      const map = {
+        emerald: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        amber: 'bg-amber-100 text-amber-800 border-amber-300',
+        blue: 'bg-blue-100 text-blue-800 border-blue-300',
+        cyan: 'bg-cyan-100 text-cyan-800 border-cyan-300',
+        red: 'bg-red-100 text-red-800 border-red-300',
+        slate: 'bg-slate-200 text-slate-800 border-slate-300'
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border whitespace-nowrap ${map[color] || map.slate}">${text}</span>`;
+    }
+
+    /*************************************************************************
+     * CETAK DO, INVOIS & RESIT RASMI
+     *************************************************************************/
+    function closePrintModal() {
+      const m = document.getElementById('printModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openPrintOrderDoc(orderId, docType) {
+      const ord = db.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      const ws = getWs(ord.workshopId);
+      const prod = getProd(ord.sku);
+      const titles = {
+        do: `DELIVERY ORDER (DO) — ${ord.doId}`,
+        inv: `INVOIS RASMI HQ — ${ord.invId}`,
+        resit: `RESIT RASMI PEMBAYARAN HQ — ${ord.receiptId}`
+      };
+      document.getElementById('printTitle').textContent = titles[docType] || 'Dokumen Rasmi';
+      const docCode = docType === 'do' ? ord.doId : docType === 'inv' ? ord.invId : ord.receiptId;
+
+      document.getElementById('printBody').innerHTML = `
+        <div class="space-y-5 text-xs text-slate-900">
+          <div class="flex flex-wrap justify-between items-start gap-4 border-b-2 border-slate-900 pb-4">
+            <div>
+              <div class="text-xl font-black">LUBRIMAXX HQ SDN BHD</div>
+              <div class="text-[11px] text-slate-600 font-semibold">Shah Alam Industrial Park, 40200 Selangor, Malaysia</div>
+              <div class="text-[11px] text-slate-500">Aliran Terus: HQ → Rakan Bengkel Rasmi</div>
+            </div>
+            <div class="text-right">
+              <div class="inline-block px-3 py-1 rounded bg-slate-900 text-amber-400 font-black text-sm">
+                ${docType === 'do' ? 'DELIVERY ORDER (DO)' : docType === 'inv' ? 'INVOIS RASMI' : 'RESIT RASMI PEMBAYARAN'}
+              </div>
+              <div class="font-mono font-bold text-sm mt-1">${docCode}</div>
+              <div class="text-[11px] text-slate-500">Tarikh: ${docType === 'resit' ? ord.paidAt : ord.createdAt}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <div class="text-[10px] uppercase font-bold text-slate-500">Kepada Rakan Bengkel</div>
+              <div class="font-extrabold text-sm">${ws.name}</div>
+              <div>Pemilik: ${ws.owner} · SSM: ${ws.ssm || '-'}</div>
+              <div>${ws.address}, ${ws.city}, ${ws.state}</div>
+              <div>Tel: ${ws.phone}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-500">Maklumat Pesanan</div>
+              <div>No. Order: <strong class="font-mono">${ord.id}</strong></div>
+              <div>No. DO: <strong class="font-mono">${ord.doId}</strong></div>
+              <div>No. Invois: <strong class="font-mono">${ord.invId}</strong></div>
+              <div>Status Bayaran: <strong>${ord.payStatus}</strong></div>
+              ${ord.receiptId ? `<div>Kaedah: <strong>${ord.payMethod}</strong> (${ord.payRef})</div>` : ''}
+            </div>
+          </div>
+
+          <table class="w-full text-left border-collapse border border-slate-300">
+            <thead>
+              <tr class="bg-slate-900 text-white text-[11px]">
+                <th class="p-2.5">Produk (SKU)</th>
+                <th class="p-2.5 text-center">Kotak</th>
+                <th class="p-2.5 text-center">Botol (${prod.perBox}/kotak)</th>
+                <th class="p-2.5 text-right">Harga/Botol</th>
+                <th class="p-2.5 text-right">Jumlah (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-200">
+                <td class="p-2.5 font-bold">${prod.name}</td>
+                <td class="p-2.5 text-center">${ord.boxes}</td>
+                <td class="p-2.5 text-center">${ord.targetBottles}</td>
+                <td class="p-2.5 text-right">RM ${prod.priceBottle.toFixed(2)}</td>
+                <td class="p-2.5 text-right font-extrabold">RM ${ord.amount.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div>
+            <div class="font-extrabold text-xs mb-2">Senarai Imbasan Botol (Padanan Siri QR & No. SIRIM):</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${ord.scannedBottles.map((b, i) => `
+                <div class="p-2 rounded-lg border border-slate-300 bg-slate-50 font-mono text-[11px]">
+                  <strong>#${i + 1}</strong> QR: ${b.qr}<br/>SIRIM: ${b.sirim}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${docType === 'resit' ? `
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 font-bold text-center">
+              DISAHKAN DIBAYAR PENUH — RM ${ord.amount.toFixed(2)} (${ord.payMethod} · Ruj: ${ord.payRef})
+            </div>
+          ` : ''}
+        </div>
+      `;
+      const m = document.getElementById('printModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openPrintRetailReceipt(qr) {
+      const b = db.bottles.find(x => x.qr === qr);
+      if (!b) return;
+      const ws = getWs(b.workshopId);
+      const prod = getProd(b.sku);
+      document.getElementById('printTitle').textContent = `Resit Jualan Bengkel — ${b.receiptNo}`;
+      document.getElementById('printBody').innerHTML = `
+        <div class="max-w-md mx-auto border border-slate-300 rounded-xl p-5 space-y-4 text-xs text-slate-900">
+          <div class="text-center border-b border-dashed border-slate-400 pb-3">
+            <div class="text-base font-black">${ws.name}</div>
+            <div class="text-[11px] text-slate-600">${ws.address}, ${ws.city}</div>
+            <div class="text-[11px] text-slate-600">Tel: ${ws.phone}</div>
+            <div class="mt-2 inline-block px-2.5 py-0.5 rounded bg-slate-900 text-amber-400 font-bold text-[10px]">RESIT JUALAN RASMI</div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+            <div>No. Resit: <strong class="font-mono">${b.receiptNo}</strong></div>
+            <div class="text-right">Tarikh: <strong>${b.soldAt}</strong></div>
+            <div>Pelanggan: <strong>${b.customer ? b.customer.name : '-'}</strong></div>
+            <div class="text-right">No. Plat: <strong class="font-mono">${b.customer ? b.customer.plate : '-'}</strong></div>
+          </div>
+          <div class="border-t border-b border-dashed border-slate-400 py-3 space-y-1">
+            <div class="flex justify-between font-bold">
+              <span>${prod.name}</span>
+              <span>RM ${prod.retailPrice.toFixed(2)}</span>
+            </div>
+            <div class="font-mono text-[11px] text-slate-600">Siri QR: ${b.qr} | No. SIRIM: ${b.sirim}</div>
+          </div>
+          <div class="flex justify-between text-sm font-black">
+            <span>JUMLAH DIBAYAR</span>
+            <span>RM ${prod.retailPrice.toFixed(2)}</span>
+          </div>
+          <div class="p-3 rounded-lg bg-amber-50 border border-amber-300 text-center text-[11px]">
+            <strong>Sertai Cabutan Bertuah Umrah 2027!</strong><br/>
+            Masukkan <strong>Siri QR</strong> & <strong>No. SIRIM</strong> di aplikasi LUBRIMAXX BUSINESS PRO.
+          </div>
+        </div>
+      `;
+      const m = document.getElementById('printModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    /*************************************************************************
+     * PERANAN 1: HQ / ADMIN
+     *************************************************************************/
+    function renderHQ() {
+      const t = state.tab.hq;
+      if (t === 'simulasi') return renderHQSimulasi();
+      if (t === 'bengkel') return renderHQWorkshops();
+      if (t === 'kotak') return renderHQKotak();
+      if (t === 'order') return renderHQOrderScan();
+      if (t === 'cabutan') return renderHQCabutanBertuah();
+      if (t === 'afiliat') return renderHQAffiliate();
+      if (t === 'sheets') return renderHQSheets();
+      return renderHQSimulasi();
+    }
+
+    function renderHQSimulasi() {
+      const ws = getWs(state.orderDraft.workshopId) || db.workshops[0];
+      const last = state.simLast;
+      return `
+        <div class="space-y-6">
+          <div class="surface-card bg-white border-2 border-emerald-400 rounded-2xl p-6 shadow-md space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-extrabold">SIMULASI PENUH HUJUNG KE HUJUNG</span>
+                <h2 class="txt-main text-xl font-black text-slate-900 mt-1.5">Uji Aliran: Barang Sampai HQ → Scan → Jual → Umrah & Resit HQ</h2>
+                <p class="txt-muted text-xs text-slate-600 mt-1">
+                  Uji keseluruhan operasi sebenar dari kotak minyak pelincir tiba di gudang HQ, petugas imbas QR + SIRIM, bengkel terima stok & jual kepada pelanggan, hingga Cabutan Umrah & Resit Rasmi HQ.
+                </p>
+              </div>
+              <button type="button" onclick="runFullEndToEndSimulation()"
+                class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-play"></i> Jalankan Simulasi Penuh (1-Klik)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-2">
+              <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <div class="font-extrabold text-amber-700">1. Barang Sampai HQ</div>
+                <p class="txt-muted text-[11px]">Daftar 2 Kotak 5W-40 (4L) = 8 Botol masuk stok gudang HQ.</p>
+                <button type="button" onclick="simStep1ReceiveBox()" class="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">Jalankan Langkah 1</button>
+              </div>
+              <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <div class="font-extrabold text-blue-700">2. Order & Scan Petugas</div>
+                <p class="txt-muted text-[11px]">Scan 4 botol (QR + SIRIM) untuk <strong>${ws.name}</strong> → Auto DO + Invois.</p>
+                <button type="button" onclick="simStep2ScanAndDispatch()" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-extrabold">Jalankan Langkah 2</button>
+              </div>
+              <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <div class="font-extrabold text-cyan-700">3. Bengkel Terima & Jual</div>
+                <p class="txt-muted text-[11px]">Bengkel sahkan DO masuk stok live, lalu jual 1 botol + jana Resit.</p>
+                <button type="button" onclick="simStep3WorkshopReceiveAndSell()" class="w-full py-2 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold">Jalankan Langkah 3</button>
+              </div>
+              <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <div class="font-extrabold text-emerald-700">4. Servis, Umrah & Resit HQ</div>
+                <p class="txt-muted text-[11px]">Pelanggan daftar servis + Tiket Umrah, HQ sahkan bayaran → Resit HQ.</p>
+                <button type="button" onclick="simStep4CustomerAndHQReceipt()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">Jalankan Langkah 4</button>
+              </div>
+            </div>
+
+            ${last ? `
+              <div class="surface-soft bg-emerald-50 border border-emerald-300 rounded-xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-extrabold text-emerald-900">
+                    <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Dokumen & Rekod Hasil Simulasi Terkini:
+                  </div>
+                  <div class="flex flex-wrap gap-2 text-xs">
+                    <button type="button" onclick="openPrintOrderDoc('${last.orderId}','do')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Lihat DO (${last.doId})</button>
+                    <button type="button" onclick="openPrintOrderDoc('${last.orderId}','inv')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold">Lihat Invois (${last.invId})</button>
+                    ${last.receiptId ? `<button type="button" onclick="openPrintOrderDoc('${last.orderId}','resit')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Lihat Resit HQ (${last.receiptId})</button>` : ''}
+                    ${last.soldQr ? `<button type="button" onclick="openPrintRetailReceipt('${last.soldQr}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white font-bold">Resit Bengkel</button>` : ''}
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                  <div class="bg-white/90 rounded-lg p-2.5 border border-emerald-200 text-slate-900">
+                    <div class="text-[10px] font-bold text-slate-500">BENGKEL PENERIMA</div>
+                    <div class="font-extrabold">${last.workshopName}</div>
+                  </div>
+                  <div class="bg-white/90 rounded-lg p-2.5 border border-emerald-200 text-slate-900">
+                    <div class="text-[10px] font-bold text-slate-500">BOTOL TERJUAL (QR ↔ SIRIM)</div>
+                    <div class="font-mono font-extrabold">${last.soldQr || '-'} ↔ ${last.soldSirim || '-'}</div>
+                  </div>
+                  <div class="bg-white/90 rounded-lg p-2.5 border border-emerald-200 text-slate-900">
+                    <div class="text-[10px] font-bold text-slate-500">TIKET UMRAH & SERVIS</div>
+                    <div class="font-mono font-extrabold text-emerald-700">${last.ticketId || 'Menunggu Langkah 4'}</div>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h3 class="txt-main text-sm font-extrabold"><i class="fa-solid fa-terminal text-amber-600 mr-1.5"></i> Log Jejak Simulasi Langsung (${state.simLog.length})</h3>
+            ${state.simLog.length === 0 ? `
+              <div class="txt-muted text-xs">Klik <strong>Jalankan Simulasi Penuh (1-Klik)</strong> di atas untuk melihat aliran penuh dari gudang HQ hingga pelanggan akhir.</div>
+            ` : `
+              <div class="space-y-2">
+                ${state.simLog.map((item, idx) => `
+                  <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="font-extrabold text-emerald-700">[Langkah ${item.step}] ${item.title}:</span>
+                      <span class="txt-main">${item.detail}</span>
+                    </div>
+                    <span class="txt-muted text-[11px] font-mono">${item.time}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function addSimLog(step, title, detail) {
+      state.simLog.push({ step, title, detail, time: nowStr() });
+    }
+
+    function simStep1ReceiveBox(silent = false) {
+      const boxNo = db.boxStock.length + 1;
+      const boxId = `BOX-${String(boxNo).padStart(3, '0')}`;
+      const batch = `BATCH-SIM-${260 + boxNo}`;
+      db.boxStock.push({
+        id: boxId, date: nowStr(), sku: 'SKU-5W40-4L', boxes: 2, perBox: 4,
+        totalBottles: 8, remainBottles: 8, batch
+      });
+      addSimLog(1, 'Barang Sampai Gudang HQ', `2 Kotak 5W-40 (4L) = 8 Botol (${batch}) didaftarkan masuk stok HQ.`);
+      saveDB(true);
+      if (!silent) {
+        toast('Langkah 1 Selesai', '2 Kotak (8 Botol) berjaya didaftarkan di HQ.', 'success');
+        render();
+      }
+    }
+
+    function simStep2ScanAndDispatch(silent = false) {
+      const ws = db.workshops.find(w => w.id === 'WS-02') || db.workshops[0];
+      const prod = getProd('SKU-5W40-4L');
+      if (getHQRemainBottles('SKU-5W40-4L') < 4) simStep1ReceiveBox(true);
+
+      let toDeduct = 4;
+      for (const box of db.boxStock) {
+        if (box.sku === 'SKU-5W40-4L' && box.remainBottles > 0 && toDeduct > 0) {
+          const take = Math.min(box.remainBottles, toDeduct);
+          box.remainBottles -= take;
+          toDeduct -= take;
+        }
+      }
+
+      const ordNum = db.orders.length + 1;
+      const ordId = `ORD-2026-${String(ordNum).padStart(3, '0')}`;
+      const doId = `DO-2026-${String(ordNum).padStart(3, '0')}`;
+      const invId = `INV-HQ-2026-${String(ordNum).padStart(3, '0')}`;
+      const baseCode = 3000 + db.bottles.length;
+      const scanned = [];
+
+      for (let i = 1; i <= 4; i++) {
+        const qr = `QR-LMX-${baseCode + i}`;
+        const sirim = `SRM-${770000 + baseCode + i}`;
+        scanned.push({ qr, sirim });
+        db.bottles.push({
+          qr, sirim, sku: 'SKU-5W40-4L', doId, workshopId: ws.id,
+          status: 'Dalam DO ke Bengkel', customer: null, receiptNo: '', receiptAttachment: '', ticketId: '', soldAt: ''
+        });
+      }
+
+      db.orders.push({
+        id: ordId, doId, invId, receiptId: '',
+        workshopId: ws.id, sku: 'SKU-5W40-4L', boxes: 1, targetBottles: 4,
+        scannedBottles: scanned, amount: 4 * prod.priceBottle,
+        doStatus: 'Dihantar ke Bengkel', payStatus: 'Belum Bayar',
+        payMethod: '', payRef: '', paidAt: '', createdAt: nowStr()
+      });
+
+      state.simLast = {
+        orderId: ordId, doId, invId, receiptId: '',
+        workshopId: ws.id, workshopName: ws.name,
+        soldQr: scanned[0].qr, soldSirim: scanned[0].sirim, ticketId: ''
+      };
+
+      addSimLog(2, 'Petugas Scan & Auto DO + Invois', `4 botol (${scanned[0].qr}..${scanned[3].qr}) diimbas untuk ${ws.name} → ${doId} & ${invId} dijana.`);
+      saveDB(true);
+      if (!silent) {
+        toast('Langkah 2 Selesai', `${doId} & ${invId} dijana serentak!`, 'success');
+        render();
+      }
+      return state.simLast;
+    }
+
+    function simStep3WorkshopReceiveAndSell(silent = false) {
+      if (!state.simLast || !state.simLast.orderId) simStep2ScanAndDispatch(true);
+      const info = state.simLast;
+      const ord = db.orders.find(o => o.id === info.orderId);
+      const ws = getWs(info.workshopId);
+
+      if (ord && ord.doStatus !== 'Diterima Bengkel') {
+        ord.doStatus = 'Diterima Bengkel';
+        db.bottles.forEach(b => { if (b.doId === ord.doId && b.status === 'Dalam DO ke Bengkel') b.status = 'Di Bengkel'; });
+      }
+
+      const targetBottle = db.bottles.find(b => b.qr === info.soldQr);
+      if (targetBottle && targetBottle.status === 'Di Bengkel') {
+        const resNo = `RES-BKL-${String(100 + db.bottles.filter(x => x.receiptNo).length)}`;
+        targetBottle.status = 'Terjual (Belum Tebus)';
+        targetBottle.customer = { name: 'Nurul Aina binti Zulkifli', phone: '017-882 3410', plate: 'VKP 7721' };
+        targetBottle.receiptNo = resNo;
+        targetBottle.soldAt = nowStr();
+        ws.salesCommission = (ws.salesCommission || 0) + 15;
+        ws.salesPoints = (ws.salesPoints || 0) + 100;
+        addSimLog(3, 'Bengkel Terima Stok & Jual', `${ws.name} sahkan ${ord.doId} masuk stok live & menjual ${targetBottle.qr} kepada Nurul Aina (${resNo}).`);
+      }
+
+      saveDB(true);
+      if (!silent) {
+        toast('Langkah 3 Selesai', 'Stok diterima bengkel & 1 botol terjual dengan Resit!', 'success');
+        render();
+      }
+    }
+
+    function simStep4CustomerAndHQReceipt(silent = false) {
+      if (!state.simLast || !state.simLast.soldQr) simStep3WorkshopReceiveAndSell(true);
+      const info = state.simLast;
+      const b = db.bottles.find(x => x.qr === info.soldQr);
+      const ord = db.orders.find(o => o.id === info.orderId);
+      const ws = getWs(info.workshopId);
+
+      if (b && !b.ticketId) {
+        const ticketId = `UMR-2027-${String(db.tickets.length + 1).padStart(4, '0')}`;
+        b.status = 'Terjual & Disahkan';
+        b.ticketId = ticketId;
+        b.customer = {
+          name: 'Nurul Aina binti Zulkifli', phone: '017-882 3410', plate: 'VKP 7721',
+          joinLuckyDraw: true, carModel: 'Honda City RS', odometerKm: 62400
+        };
+        db.serviceRecords.push({
+          id: `SRV-2026-${String(db.serviceRecords.length + 1).padStart(3, '0')}`,
+          date: nowStr(), qr: b.qr, sirim: b.sirim, sku: b.sku, quantity: 1,
+          workshopName: ws.name, receiptNo: b.receiptNo,
+          customerName: 'Nurul Aina binti Zulkifli', phone: '017-882 3410',
+          joinLuckyDraw: true, plate: 'VKP 7721', odometerKm: 62400, carModel: 'Honda City RS'
+        });
+        db.tickets.push({
+          id: ticketId, qr: b.qr, sirim: b.sirim, name: 'Nurul Aina binti Zulkifli',
+          phone: '017-882 3410', plate: 'VKP 7721', product: getProd(b.sku).short, date: nowStr(), bonus: false
+        });
+        info.ticketId = ticketId;
+      }
+
+      if (ord && ord.payStatus !== 'Sudah Bayar') {
+        const resHq = `RES-HQ-2026-${String(db.orders.filter(x => x.receiptId).length + 1).padStart(3, '0')}`;
+        ord.payStatus = 'Sudah Bayar';
+        ord.receiptId = resHq;
+        ord.payMethod = 'Online Transfer (FPX/IBG)';
+        ord.payRef = `FPX-SIM-${Math.floor(10000 + Math.random() * 90000)}`;
+        ord.paidAt = nowStr();
+        info.receiptId = resHq;
+
+        if (ws.referredByCode) {
+          const isFirst = (ws.purchaseCount || 0) === 0;
+          const rate = isFirst ? 5 : 3;
+          const comm = Number(((ord.amount * rate) / 100).toFixed(2));
+          ws.purchaseCount = (ws.purchaseCount || 0) + 1;
+          const refWs = db.workshops.find(w => w.affCode === ws.referredByCode);
+          if (refWs) {
+            refWs.commissionBalance = Number(((refWs.commissionBalance || 0) + comm).toFixed(2));
+            refWs.commissionTotal = Number(((refWs.commissionTotal || 0) + comm).toFixed(2));
+          }
+          db.affiliateLedger.push({
+            id: `COM-${String(db.affiliateLedger.length + 1).padStart(3, '0')}`,
+            date: nowStr(), agentCode: ws.referredByCode, agentName: refWs ? refWs.name : 'Agen',
+            workshopName: ws.name, invId: ord.invId,
+            type: isFirst ? 'Belian Pertama (5%)' : 'Belian Ulangan (3%)',
+            amount: ord.amount, rate, commission: comm
+          });
+        }
+      }
+
+      addSimLog(4, 'Servis, Umrah & Resit Rasmi HQ', `Pelanggan tebus ${info.ticketId} (Honda City RS · 62,400 km) & HQ sahkan bayaran → ${info.receiptId} dijana.`);
+      saveDB(true);
+      if (!silent) {
+        toast('Simulasi E2E Lengkap!', `Semua langkah dari barang sampai HQ hingga Resit HQ (${info.receiptId}) selesai!`, 'success');
+        render();
+      }
+    }
+
+    function runFullEndToEndSimulation() {
+      state.simLog = [];
+      simStep1ReceiveBox(true);
+      simStep2ScanAndDispatch(true);
+      simStep3WorkshopReceiveAndSell(true);
+      simStep4CustomerAndHQReceipt(false);
+    }
+
+    /* 1A. DAFTAR & DIREKTORI BENGKEL */
+    function renderHQWorkshops() {
+      const editWs = state.editingWsId ? db.workshops.find(w => w.id === state.editingWsId) : null;
+      const pendingList = db.workshops.filter(w => w.status === 'Menunggu Kelulusan');
+
+      const filtered = db.workshops.filter(w => {
+        const q = state.wsFilter.q.toLowerCase();
+        const matchQ = !q || w.name.toLowerCase().includes(q) || w.city.toLowerCase().includes(q) || w.owner.toLowerCase().includes(q) || (w.affCode || '').toLowerCase().includes(q);
+        const matchState = state.wsFilter.state === 'Semua' || w.state === state.wsFilter.state;
+        const matchStatus = state.wsFilter.status === 'Semua' || w.status === state.wsFilter.status;
+        return matchQ && matchState && matchStatus;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="txt-main text-xl font-black text-slate-900">Pendaftaran & Direktori Rakan Bengkel</h2>
+              <p class="txt-muted text-xs text-slate-600">Daftarkan bengkel baharu atau luluskan permohonan supaya bengkel terus aktif menerima DO dan muncul di carian Pengguna.</p>
+            </div>
+            <div class="flex gap-2">
+              ${badge(`Jumlah: ${db.workshops.length} Bengkel`, 'blue')}
+              ${badge(`Aktif: ${db.workshops.filter(w => w.status === 'Aktif').length}`, 'emerald')}
+              ${pendingList.length > 0 ? badge(`Menunggu Kelulusan: ${pendingList.length}`, 'amber') : ''}
+            </div>
+          </div>
+
+          <!-- BORANG DAFTAR / SUNTING BENGKEL -->
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <h3 class="txt-main text-sm font-extrabold text-amber-700 mb-3">
+              <i class="fa-solid fa-store mr-1.5"></i> ${editWs ? `Sunting Maklumat Bengkel: ${editWs.name}` : 'Borang Pendaftaran Rakan Bengkel Baharu (HQ)'}
+            </h3>
+            <form onsubmit="handleHQSaveWorkshop(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+              <div>
+                <label class="block font-bold mb-1">Nama Bengkel *</label>
+                <input id="wsName" type="text" required value="${editWs ? editWs.name : ''}" placeholder="cth: Auto Care Bangi Sdn Bhd" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Nama Pemilik / Pengurus *</label>
+                <input id="wsOwner" type="text" required value="${editWs ? editWs.owner : ''}" placeholder="cth: En. Ahmad Zaki" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">No. Pendaftaran SSM</label>
+                <input id="wsSSM" type="text" value="${editWs ? (editWs.ssm || '') : ''}" placeholder="cth: 202401008812" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">No. HP / WhatsApp *</label>
+                <input id="wsPhone" type="text" required value="${editWs ? editWs.phone : ''}" placeholder="cth: 012-345 6789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Emel Bengkel</label>
+                <input id="wsEmail" type="email" value="${editWs ? (editWs.email || '') : ''}" placeholder="bengkel@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Negeri *</label>
+                <select id="wsState" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                  ${STATES.map(s => `<option value="${s}" ${editWs && editWs.state === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Bandar / Daerah *</label>
+                <input id="wsCity" type="text" required value="${editWs ? editWs.city : ''}" placeholder="cth: Bandar Baru Bangi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-bold mb-1">Alamat Penuh Kedai *</label>
+                <input id="wsAddress" type="text" required value="${editWs ? editWs.address : ''}" placeholder="No. Lot, Jalan, Taman, Poskod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Waktu Operasi</label>
+                <input id="wsHours" type="text" value="${editWs ? editWs.hours : 'Isnin - Sabtu (9:00 PG - 6:00 PTG)'}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Pautan Google Maps</label>
+                <input id="wsMaps" type="url" value="${editWs ? editWs.mapsUrl : ''}" placeholder="https://maps.google.com/?q=..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Kod Afiliat Rujukan (Jika Ada)</label>
+                <input id="wsRefCode" type="text" value="${editWs ? (editWs.referredByCode || '') : ''}" placeholder="cth: AFF-BKL-882" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono uppercase" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Status Kelulusan</label>
+                <select id="wsStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
+                  <option value="Aktif" ${!editWs || editWs.status === 'Aktif' ? 'selected' : ''}>Aktif (Terus Sedia Terima DO)</option>
+                  <option value="Menunggu Kelulusan" ${editWs && editWs.status === 'Menunggu Kelulusan' ? 'selected' : ''}>Menunggu Kelulusan</option>
+                  <option value="Nyahaktif" ${editWs && editWs.status === 'Nyahaktif' ? 'selected' : ''}>Nyahaktif</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2 flex items-center pt-5">
+                <label class="flex items-center gap-2 cursor-pointer font-semibold">
+                  <input id="wsPrinterLoan" type="checkbox" ${!editWs || editWs.printerLoan ? 'checked' : ''} class="w-4 h-4 accent-amber-500" />
+                  <span>Layak Pinjaman Mesin Printer Sticker Servis PERCUMA (Bersyarat)</span>
+                </label>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-2 pt-2">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold shadow-sm">
+                  <i class="fa-solid fa-floppy-disk mr-1.5"></i> ${editWs ? 'Simpan Perubahan Bengkel' : 'Daftar & Simpan Rakan Bengkel'}
+                </button>
+                ${editWs ? `<button type="button" onclick="state.editingWsId=null;render();" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold">Batal Sunting</button>` : ''}
+              </div>
+            </form>
+          </div>
+
+          <!-- PENAPIS & DIREKTORI BENGKEL -->
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <input type="text" value="${state.wsFilter.q}" oninput="state.wsFilter.q=this.value;render();" placeholder="Cari nama bengkel / pemilik / bandar / kod afiliat..."
+                class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              <select onchange="state.wsFilter.state=this.value;render();" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+                <option value="Semua">Semua Negeri</option>
+                ${STATES.map(s => `<option value="${s}" ${state.wsFilter.state === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+              <select onchange="state.wsFilter.status=this.value;render();" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+                <option value="Semua">Semua Status</option>
+                <option value="Aktif" ${state.wsFilter.status === 'Aktif' ? 'selected' : ''}>Aktif</option>
+                <option value="Menunggu Kelulusan" ${state.wsFilter.status === 'Menunggu Kelulusan' ? 'selected' : ''}>Menunggu Kelulusan</option>
+                <option value="Nyahaktif" ${state.wsFilter.status === 'Nyahaktif' ? 'selected' : ''}>Nyahaktif</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filtered.map(w => `
+                <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-extrabold text-sm txt-main">${w.name} <span class="font-mono text-[11px] text-slate-500">(${w.id})</span></div>
+                      <div class="text-amber-700 font-bold">Pemilik: ${w.owner} · ${w.phone}</div>
+                      <div class="txt-muted">${w.city}, ${w.state} · Kod Afiliat: <strong class="font-mono">${w.affCode}</strong></div>
+                    </div>
+                    ${badge(w.status, w.status === 'Aktif' ? 'emerald' : w.status === 'Menunggu Kelulusan' ? 'amber' : 'red')}
+                  </div>
+                  <div class="txt-muted">${w.address}</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${w.printerLoan ? badge('Printer Sticker: Ya', 'cyan') : badge('Printer Sticker: Tidak', 'slate')}
+                    ${w.referredByCode ? badge(`Rujukan: ${w.referredByCode}`, 'blue') : ''}
+                    ${badge(`Stok Live: ${getWsStockCount(w.id)} Botol`, 'emerald')}
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                    <div class="flex gap-1.5">
+                      <button type="button" onclick="state.editingWsId='${w.id}';render();" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold">Sunting</button>
+                      ${w.status !== 'Aktif' ? `
+                        <button type="button" onclick="approveWorkshop('${w.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">Luluskan & Aktifkan</button>
+                      ` : `
+                        <button type="button" onclick="goOrderForWorkshop('${w.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">
+                          <i class="fa-solid fa-qrcode mr-1"></i> Order & Scan
+                        </button>
+                      `}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function goOrderForWorkshop(wsId) {
+      state.orderDraft.workshopId = wsId;
+      state.tab.hq = 'order';
+      render();
+    }
+
+    function handleHQSaveWorkshop(e) {
+      e.preventDefault();
+      const name = document.getElementById('wsName').value.trim();
+      const owner = document.getElementById('wsOwner').value.trim();
+      const ssm = document.getElementById('wsSSM').value.trim();
+      const phone = document.getElementById('wsPhone').value.trim();
+      const email = document.getElementById('wsEmail').value.trim();
+      const wsState = document.getElementById('wsState').value;
+      const city = document.getElementById('wsCity').value.trim();
+      const address = document.getElementById('wsAddress').value.trim();
+      const hours = document.getElementById('wsHours').value.trim() || 'Isnin - Sabtu (9:00 PG - 6:00 PTG)';
+      const mapsUrl = document.getElementById('wsMaps').value.trim() || `https://maps.google.com/?q=${encodeURIComponent(name + ' ' + city)}`;
+      const referredByCode = document.getElementById('wsRefCode').value.trim().toUpperCase();
+      const status = document.getElementById('wsStatus').value;
+      const printerLoan = document.getElementById('wsPrinterLoan').checked;
+
+      if (state.editingWsId) {
+        const ws = db.workshops.find(w => w.id === state.editingWsId);
+        if (ws) {
+          Object.assign(ws, { name, owner, ssm, phone, email, state: wsState, city, address, hours, mapsUrl, referredByCode, status, printerLoan });
+          toast('Dikemas Kini!', `Maklumat ${name} telah dikemas kini.`, 'success');
+        }
+        state.editingWsId = null;
+      } else {
+        const newId = `WS-${String(db.workshops.length + 1).padStart(2, '0')}`;
+        const affCode = `AFF-BKL-${800 + db.workshops.length + 1}`;
+        db.workshops.push({
+          id: newId, name, owner, ssm, phone, email, state: wsState, city, address, hours, mapsUrl,
+          affCode, referredByCode, printerLoan, status, purchaseCount: 0,
+          commissionBalance: 0, commissionTotal: 0, salesCommission: 0, salesPoints: 0
+        });
+        state.orderDraft.workshopId = newId;
+        toast('Bengkel Didaftarkan!', `${name} (${newId}) kini tersedia untuk Order & Scan.`, 'success');
+      }
+      saveDB(true);
+      render();
+    }
+
+    function approveWorkshop(wsId) {
+      const ws = db.workshops.find(w => w.id === wsId);
+      if (!ws) return;
+      ws.status = 'Aktif';
+      state.orderDraft.workshopId = ws.id;
+      saveDB(true);
+      toast('Diluluskan & Aktif!', `${ws.name} kini boleh menerima DO dan dipaparkan kepada Pengguna.`, 'success');
+      render();
+    }
+
+    /* 1B. DAFTAR KOTAK (SKU 4L=4 BOTOL, 7L=3 BOTOL) */
+    function renderHQKotak() {
+      const selProd = getProd(state.orderDraft.sku);
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="txt-main text-xl font-black text-slate-900">Daftar Kotak Masuk HQ Mengikut SKU</h2>
+            <p class="txt-muted text-xs text-slate-600">
+              Rekod stok gudang HQ dalam unit <strong>Kotak</strong>: <strong>1 Kotak (4 Liter) = 4 Botol</strong> · <strong>1 Kotak (7 Liter) = 3 Botol</strong>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${PRODUCTS.map(p => `
+              <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                <div class="text-xs font-extrabold text-amber-700">${p.short}</div>
+                <div class="text-2xl font-black txt-main mt-1">${getHQRemainBottles(p.id)} Botol</div>
+                <div class="txt-muted text-[11px]">${Math.floor(getHQRemainBottles(p.id) / p.perBox)} Kotak (${p.perBox} botol/kotak)</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <h3 class="txt-main text-sm font-extrabold mb-3"><i class="fa-solid fa-box-open text-amber-600 mr-1.5"></i> Rekod Kotak Baharu Masuk Gudang HQ</h3>
+            <form onsubmit="handleAddBoxStock(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <div class="sm:col-span-2">
+                <label class="block font-bold mb-1">Pilih SKU Produk</label>
+                <select id="boxSku" onchange="updateBoxCalcPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                  ${PRODUCTS.map(p => `<option value="${p.id}">${p.name} — [${p.perBox} Botol/Kotak]</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold mb-1">Bilangan Kotak Masuk</label>
+                <input id="boxCount" type="number" min="1" value="5" oninput="updateBoxCalcPreview()" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">No. Batch / Lot</label>
+                <input id="boxBatch" type="text" required value="BATCH-${new Date().getFullYear()}-${db.boxStock.length + 1}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono" />
+              </div>
+              <div class="sm:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div id="boxCalcText" class="text-xs font-extrabold text-emerald-700">
+                  Jumlah Masuk: 5 Kotak × ${selProd.perBox} Botol = ${5 * selProd.perBox} Botol
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">
+                  <i class="fa-solid fa-plus mr-1"></i> Simpan Stok Kotak HQ
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <div class="p-4 border-b border-slate-200 font-extrabold text-sm txt-main">Rekod Kotak Masuk HQ (${db.boxStock.length})</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-700 uppercase text-[11px]">
+                  <tr>
+                    <th class="px-4 py-3">ID Kotak & Tarikh</th>
+                    <th class="px-4 py-3">SKU</th>
+                    <th class="px-4 py-3">Kotak</th>
+                    <th class="px-4 py-3">Botol/Kotak</th>
+                    <th class="px-4 py-3">Baki Botol</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${db.boxStock.slice().reverse().map(b => `
+                    <tr>
+                      <td class="px-4 py-3 font-mono font-bold">${b.id} <span class="font-sans font-normal text-slate-500">(${b.date})</span></td>
+                      <td class="px-4 py-3 font-bold">${getProd(b.sku).short}</td>
+                      <td class="px-4 py-3">${b.boxes} Kotak</td>
+                      <td class="px-4 py-3">${b.perBox} Botol</td>
+                      <td class="px-4 py-3 font-extrabold text-emerald-700">${b.remainBottles} / ${b.totalBottles} Botol</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateBoxCalcPreview() {
+      const sku = document.getElementById('boxSku').value;
+      const cnt = parseInt(document.getElementById('boxCount').value, 10) || 0;
+      const prod = getProd(sku);
+      const el = document.getElementById('boxCalcText');
+      if (el) el.textContent = `Jumlah Masuk: ${cnt} Kotak × ${prod.perBox} Botol = ${cnt * prod.perBox} Botol`;
+    }
+
+    function handleAddBoxStock(e) {
+      e.preventDefault();
+      const sku = document.getElementById('boxSku').value;
+      const boxes = parseInt(document.getElementById('boxCount').value, 10);
+      const batch = document.getElementById('boxBatch').value.trim();
+      const prod = getProd(sku);
+      const totalBottles = boxes * prod.perBox;
+
+      db.boxStock.push({
+        id: `BOX-${String(db.boxStock.length + 1).padStart(3, '0')}`,
+        date: nowStr(), sku, boxes, perBox: prod.perBox,
+        totalBottles, remainBottles: totalBottles, batch
+      });
+      saveDB(true);
+      toast('Kotak Didaftarkan!', `${boxes} Kotak (${totalBottles} Botol) ${prod.short} dimasukkan ke stok HQ.`, 'success');
+      render();
+    }
+
+    /* 1C. ORDER & SCAN PETUGAS (AUTO DO + INVOIS -> BAYAR -> RESIT HQ) */
+    function renderHQOrderScan() {
+      const draftProd = getProd(state.orderDraft.sku);
+      const targetBottles = (state.orderDraft.boxes || 1) * draftProd.perBox;
+      const activeOrd = state.activeScanOrderId ? db.orders.find(o => o.id === state.activeScanOrderId && o.doStatus === 'Sedang Diimbas') : null;
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="txt-main text-xl font-black text-slate-900">Order Bengkel & Scan Botol (Siri QR + No. SIRIM)</h2>
+            <p class="txt-muted text-xs text-slate-600">
+              Petugas mengimbas botol satu-persatu untuk memadankan <strong>Siri QR</strong> & <strong>No. SIRIM</strong> → keluar <strong>DO + Invois</strong> dahulu → selepas bayaran disahkan, barulah keluar <strong>Resit Rasmi HQ</strong>.
+            </p>
+          </div>
+
+          ${!activeOrd ? `
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+              <h3 class="txt-main text-sm font-extrabold text-amber-700"><i class="fa-solid fa-cart-plus mr-1.5"></i> 1. Buka Pesanan (Order) Rakan Bengkel</h3>
+              <form onsubmit="handleCreateOrder(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+                <div>
+                  <label class="block font-bold mb-1">Pilih Rakan Bengkel</label>
+                  <select id="ordWs" onchange="state.orderDraft.workshopId=this.value;" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    ${db.workshops.map(w => `<option value="${w.id}" ${state.orderDraft.workshopId === w.id ? 'selected' : ''}>${w.name} (${w.status})</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Pilih SKU</label>
+                  <select id="ordSku" onchange="state.orderDraft.sku=this.value;render();" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    ${PRODUCTS.map(p => `<option value="${p.id}" ${state.orderDraft.sku === p.id ? 'selected' : ''}>${p.short} (${p.perBox} botol/kotak · Baki: ${getHQRemainBottles(p.id)})</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Bilangan Kotak</label>
+                  <input id="ordBoxes" type="number" min="1" value="${state.orderDraft.boxes}" oninput="state.orderDraft.boxes=parseInt(this.value,10)||1;render();" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold" />
+                </div>
+                <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+                  <div>
+                    Jumlah Imbasan Diperlukan: <strong>${targetBottles} Botol</strong> ·
+                    Anggaran Invois: <strong class="text-emerald-700">RM ${(targetBottles * draftProd.priceBottle).toFixed(2)}</strong>
+                  </div>
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">
+                    + Buka Order & Mula Scan Botol
+                  </button>
+                </div>
+              </form>
+            </div>
+          ` : `
+            <div class="surface-card bg-white border-2 border-blue-500 rounded-2xl p-5 shadow-md space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-extrabold">SEDANG DIIMBAS PETUGAS</span>
+                  <h3 class="txt-main text-base font-black mt-1">${activeOrd.id} — ${getWs(activeOrd.workshopId).name}</h3>
+                  <p class="txt-muted text-xs">${getProd(activeOrd.sku).name} · ${activeOrd.boxes} Kotak (${activeOrd.scannedBottles.length} / ${activeOrd.targetBottles} Botol Diimbas)</p>
+                </div>
+                <button type="button" onclick="autoFillRemainingScans('${activeOrd.id}')" class="px-3.5 py-2 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-900 font-extrabold text-xs">
+                  <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Simulasi Auto-Scan Baki (${activeOrd.targetBottles - activeOrd.scannedBottles.length} Botol)
+                </button>
+              </div>
+
+              ${activeOrd.scannedBottles.length < activeOrd.targetBottles ? `
+                <form onsubmit="handleScanOneBottle(event, '${activeOrd.id}')" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <input id="scanQrInput" type="text" required placeholder="Imbas / Masukkan Siri QR (cth: QR-LMX-3001)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono uppercase" />
+                  <input id="scanSirimInput" type="text" required placeholder="Imbas / Masukkan No. SIRIM (cth: SRM-770001)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono uppercase" />
+                  <button type="submit" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold">
+                    <i class="fa-solid fa-qrcode mr-1"></i> Rekod Imbasan Botol #${activeOrd.scannedBottles.length + 1}
+                  </button>
+                </form>
+              ` : ''}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+                ${activeOrd.scannedBottles.map((s, idx) => `
+                  <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-mono">
+                    <div class="font-extrabold text-emerald-700">#${idx + 1} DISAHKAN</div>
+                    <div>QR: <strong>${s.qr}</strong></div>
+                    <div>SIRIM: <strong>${s.sirim}</strong></div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+                <button type="button" onclick="cancelDraftOrder('${activeOrd.id}')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">Batal Order</button>
+                <button type="button" onclick="finalizeScanAndGenerateDocs('${activeOrd.id}')" ${activeOrd.scannedBottles.length < activeOrd.targetBottles ? 'disabled' : ''}
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-extrabold text-xs shadow">
+                  Selesai Scan → Auto Jana DO + Invois Serentak!
+                </button>
+              </div>
+            </div>
+          `}
+
+          <!-- SENARAI DO, INVOIS & RESIT PEMBAYARAN HQ -->
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h3 class="txt-main text-sm font-extrabold">Senarai DO, Invois & Resit Pembayaran Rasmi HQ (${db.orders.filter(o => o.doStatus !== 'Sedang Diimbas').length})</h3>
+            ${db.orders.filter(o => o.doStatus !== 'Sedang Diimbas').slice().reverse().map(ord => {
+              const ws = getWs(ord.workshopId);
+              return `
+                <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono font-black text-sm txt-main">${ord.doId} · ${ord.invId}</span>
+                      ${badge(ord.doStatus, ord.doStatus === 'Diterima Bengkel' ? 'emerald' : 'blue')}
+                      ${badge(ord.payStatus, ord.payStatus === 'Sudah Bayar' ? 'emerald' : 'amber')}
+                      ${ord.receiptId ? badge(ord.receiptId, 'cyan') : ''}
+                    </div>
+                    <div class="font-bold">${ws.name} · ${getProd(ord.sku).short} (${ord.boxes} Kotak / ${ord.targetBottles} Botol)</div>
+                    <div class="txt-muted">Jumlah Invois: <strong>RM ${ord.amount.toFixed(2)}</strong> · Tarikh: ${ord.createdAt}</div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openPrintOrderDoc('${ord.id}','do')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold">
+                      <i class="fa-solid fa-print mr-1"></i> DO
+                    </button>
+                    <button type="button" onclick="openPrintOrderDoc('${ord.id}','inv')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold">
+                      <i class="fa-solid fa-file-invoice mr-1"></i> Invois
+                    </button>
+                    ${ord.payStatus === 'Belum Bayar' ? `
+                      <button type="button" onclick="openPayModal('${ord.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+                        Sahkan Bayaran → Resit
+                      </button>
+                    ` : `
+                      <button type="button" onclick="openPrintOrderDoc('${ord.id}','resit')" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold">
+                        <i class="fa-solid fa-receipt mr-1"></i> Resit HQ
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCreateOrder(e) {
+      e.preventDefault();
+      const wsId = document.getElementById('ordWs').value;
+      const sku = document.getElementById('ordSku').value;
+      const boxes = parseInt(document.getElementById('ordBoxes').value, 10) || 1;
+      const prod = getProd(sku);
+      const needed = boxes * prod.perBox;
+
+      if (getHQRemainBottles(sku) < needed) {
+        toast('Stok Kotak HQ Tidak Cukup', `Baki ${prod.short} di HQ tidak mencukupi untuk ${boxes} kotak (${needed} botol).`, 'error');
+        return;
+      }
+
+      const ws = getWs(wsId);
+      if (ws && ws.status === 'Menunggu Kelulusan') ws.status = 'Aktif';
+
+      const ordId = `ORD-2026-${String(db.orders.length + 1).padStart(3, '0')}`;
+      db.orders.push({
+        id: ordId, doId: '', invId: '', receiptId: '',
+        workshopId: wsId, sku, boxes, targetBottles: needed,
+        scannedBottles: [], amount: needed * prod.priceBottle,
+        doStatus: 'Sedang Diimbas', payStatus: 'Belum Bayar',
+        payMethod: '', payRef: '', paidAt: '', createdAt: nowStr()
+      });
+      state.activeScanOrderId = ordId;
+      saveDB(false);
+      render();
+    }
+
+    function handleScanOneBottle(e, ordId) {
+      e.preventDefault();
+      const ord = db.orders.find(o => o.id === ordId);
+      if (!ord) return;
+      const qr = document.getElementById('scanQrInput').value.trim().toUpperCase();
+      const sirim = document.getElementById('scanSirimInput').value.trim().toUpperCase();
+
+      if (db.bottles.some(b => b.qr === qr || b.sirim === sirim) || ord.scannedBottles.some(s => s.qr === qr || s.sirim === sirim)) {
+        toast('Kod Bertindih!', 'Siri QR atau No. SIRIM ini sudah direkodkan sebelum ini.', 'error');
+        return;
+      }
+      ord.scannedBottles.push({ qr, sirim });
+      saveDB(false);
+      render();
+    }
+
+    function autoFillRemainingScans(ordId) {
+      const ord = db.orders.find(o => o.id === ordId);
+      if (!ord) return;
+      const base = 4000 + db.bottles.length + ord.scannedBottles.length;
+      let idx = 1;
+      while (ord.scannedBottles.length < ord.targetBottles) {
+        ord.scannedBottles.push({
+          qr: `QR-LMX-${base + idx}`,
+          sirim: `SRM-${660000 + base + idx}`
+        });
+        idx++;
+      }
+      saveDB(false);
+      toast('Imbasan Lengkap', `Semua ${ord.targetBottles} botol telah direkodkan.`, 'success');
+      render();
+    }
+
+    function cancelDraftOrder(ordId) {
+      db.orders = db.orders.filter(o => o.id !== ordId);
+      state.activeScanOrderId = null;
+      saveDB(false);
+      render();
+    }
+
+    function finalizeScanAndGenerateDocs(ordId) {
+      const ord = db.orders.find(o => o.id === ordId);
+      if (!ord || ord.scannedBottles.length < ord.targetBottles) return;
+
+      let toDeduct = ord.targetBottles;
+      for (const box of db.boxStock) {
+        if (box.sku === ord.sku && box.remainBottles > 0 && toDeduct > 0) {
+          const take = Math.min(box.remainBottles, toDeduct);
+          box.remainBottles -= take;
+          toDeduct -= take;
+        }
+      }
+
+      const seq = db.orders.filter(o => o.doId).length + 1;
+      ord.doId = `DO-2026-${String(seq).padStart(3, '0')}`;
+      ord.invId = `INV-HQ-2026-${String(seq).padStart(3, '0')}`;
+      ord.doStatus = 'Dihantar ke Bengkel';
+      ord.createdAt = nowStr();
+
+      ord.scannedBottles.forEach(s => {
+        db.bottles.push({
+          qr: s.qr, sirim: s.sirim, sku: ord.sku, doId: ord.doId, workshopId: ord.workshopId,
+          status: 'Dalam DO ke Bengkel', customer: null, receiptNo: '', receiptAttachment: '', ticketId: '', soldAt: ''
+        });
+      });
+
+      state.activeScanOrderId = null;
+      saveDB(true);
+      toast('DO & Invois Dijana!', `${ord.doId} & ${ord.invId} sedia dicetak & dihantar ke bengkel.`, 'success');
+      render();
+    }
+
+    function openPayModal(ordId) {
+      const ord = db.orders.find(o => o.id === ordId);
+      if (!ord) return;
+      document.getElementById('payOrderId').value = ordId;
+      document.getElementById('payModalDesc').textContent = `Invois ${ord.invId} (${getWs(ord.workshopId).name}) — Jumlah: RM ${ord.amount.toFixed(2)}`;
+      const m = document.getElementById('payModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePayModal() {
+      const m = document.getElementById('payModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmHQPayment(e) {
+      e.preventDefault();
+      const ordId = document.getElementById('payOrderId').value;
+      const method = document.getElementById('payMethod').value;
+      const ref = document.getElementById('payRef').value.trim();
+      const ord = db.orders.find(o => o.id === ordId);
+      if (!ord) return;
+
+      const resSeq = db.orders.filter(o => o.receiptId).length + 1;
+      ord.payStatus = 'Sudah Bayar';
+      ord.receiptId = `RES-HQ-2026-${String(resSeq).padStart(3, '0')}`;
+      ord.payMethod = method;
+      ord.payRef = ref;
+      ord.paidAt = nowStr();
+
+      const ws = getWs(ord.workshopId);
+      if (ws && ws.referredByCode) {
+        const isFirst = (ws.purchaseCount || 0) === 0;
+        const rate = isFirst ? 5 : 3;
+        const comm = Number(((ord.amount * rate) / 100).toFixed(2));
+        ws.purchaseCount = (ws.purchaseCount || 0) + 1;
+
+        const refWs = db.workshops.find(w => w.affCode === ws.referredByCode);
+        if (refWs) {
+          refWs.commissionBalance = Number(((refWs.commissionBalance || 0) + comm).toFixed(2));
+          refWs.commissionTotal = Number(((refWs.commissionTotal || 0) + comm).toFixed(2));
+        } else if (db.consumerAffiliate && db.consumerAffiliate.code === ws.referredByCode) {
+          db.consumerAffiliate.balance = Number((db.consumerAffiliate.balance + comm).toFixed(2));
+          db.consumerAffiliate.totalEarned = Number((db.consumerAffiliate.totalEarned + comm).toFixed(2));
+        }
+
+        db.affiliateLedger.push({
+          id: `COM-${String(db.affiliateLedger.length + 1).padStart(3, '0')}`,
+          date: nowStr(), agentCode: ws.referredByCode,
+          agentName: refWs ? refWs.name : (db.consumerAffiliate ? db.consumerAffiliate.name : ws.referredByCode),
+          workshopName: ws.name, invId: ord.invId,
+          type: isFirst ? 'Belian Pertama (5%)' : 'Belian Ulangan (3%)',
+          amount: ord.amount, rate, commission: comm
+        });
+      }
+
+      closePayModal();
+      saveDB(true);
+      toast('Bayaran Disahkan!', `Resit Rasmi ${ord.receiptId} telah dijana.`, 'success');
+      render();
+    }
+
+    /* 1D. CABUTAN BERTUAH (HQ) */
+    function renderHQCabutanBertuah() {
+      const winners = db.drawWinners || [];
+      const wonTicketIds = new Set(winners.map(w => w.ticketId));
+      const eligibleTickets = (db.tickets || []).filter(t => !wonTicketIds.has(t.id));
+      const latest = state.drawLatestWinner;
+
+      const selectedPrize = PRIZE_CATEGORIES.find(p => p.id === state.drawPrizeId) || PRIZE_CATEGORIES[0];
+      const wonInSelected = winners.filter(w => (w.prizeId || '') === selectedPrize.id || w.prize === selectedPrize.label).length;
+      const remainInSelected = Math.max(0, selectedPrize.quota - wonInSelected);
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="txt-main text-xl font-black text-slate-900">Pengurusan Cabutan Bertuah Rasmi (HQ)</h2>
+              <p class="txt-muted text-xs text-slate-600">
+                3 Kategori Hadiah Rasmi: <strong>Pakej Umrah (1)</strong>, <strong>Telefon Pintar (1)</strong> & <strong>Wang Tunai RM 100 (20 Orang)</strong>.
+              </p>
+            </div>
+            <div class="flex gap-2">
+              ${badge(`Jumlah Tiket: ${db.tickets.length}`, 'blue')}
+              ${badge(`Layak Undian: ${eligibleTickets.length}`, 'emerald')}
+              ${badge(`Pemenang: ${winners.length} / 22`, 'amber')}
+            </div>
+          </div>
+
+          <!-- 3 KAD KATEGORI HADIAH -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${PRIZE_CATEGORIES.map(p => {
+              const count = winners.filter(w => w.prizeId === p.id || w.prize === p.label).length;
+              const isSelected = p.id === selectedPrize.id;
+              return `
+                <button type="button" onclick="state.drawPrizeId='${p.id}';render();"
+                  class="surface-card text-left rounded-2xl p-4 border-2 transition shadow-sm ${isSelected ? 'border-amber-500 bg-amber-50/70' : 'border-slate-200 bg-white hover:border-slate-300'}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase text-amber-700">Kuota: ${p.quota} Orang</span>
+                    ${badge(`${count} / ${p.quota} Dicabut`, count >= p.quota ? 'emerald' : p.badgeColor)}
+                  </div>
+                  <div class="txt-main font-black text-sm mt-1.5">${p.label}</div>
+                  <div class="txt-muted text-[11px] mt-0.5">${count >= p.quota ? 'Kuota hadiah ini telah penuh' : `Baki ${p.quota - count} pemenang lagi`}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="surface-card bg-white border-2 border-amber-400 rounded-2xl p-6 shadow-md space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="sm:col-span-2">
+                <label class="block font-bold mb-1">Pilih Kategori Hadiah Untuk Dicabut</label>
+                <select onchange="state.drawPrizeId=this.value;render();" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
+                  ${PRIZE_CATEGORIES.map(p => {
+                    const c = winners.filter(w => w.prizeId === p.id || w.prize === p.label).length;
+                    return `<option value="${p.id}" ${p.id === selectedPrize.id ? 'selected' : ''}>${p.label} (${c}/${p.quota} Pemenang)</option>`;
+                  }).join('')}
+                </select>
+              </div>
+              <div class="flex items-end gap-2">
+                <button type="button" onclick="startLuckyDrawSpin()" ${state.drawSpinning || eligibleTickets.length === 0 || remainInSelected <= 0 ? 'disabled' : ''}
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-40 text-slate-950 font-black shadow-lg flex items-center justify-center gap-2">
+                  <i class="fa-solid ${state.drawSpinning ? 'fa-spinner fa-spin' : 'fa-trophy'}"></i>
+                  ${state.drawSpinning ? 'Mengundi...' : remainInSelected <= 0 ? 'Kuota Penuh' : 'Cabut 1 Pemenang'}
+                </button>
+                ${selectedPrize.id === 'PRIZE-CASH100' && remainInSelected > 1 && eligibleTickets.length > 0 ? `
+                  <button type="button" onclick="drawAllRemainingCashWinners()" ${state.drawSpinning ? 'disabled' : ''}
+                    class="py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-extrabold shrink-0">
+                    Cabut Baki (${Math.min(remainInSelected, eligibleTickets.length)})
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900 text-white p-6 text-center border border-slate-700 space-y-2">
+              <div class="text-[11px] uppercase tracking-widest text-amber-400 font-extrabold">
+                ${state.drawSpinning ? 'PUTARAN CABUTAN BERTUAH SEDANG BERJALAN...' : `PENTAS CABUTAN BERTUAH · ${selectedPrize.label.toUpperCase()}`}
+              </div>
+              ${state.drawSpinning ? `
+                <div class="text-xl sm:text-2xl font-mono font-black text-emerald-400 py-3">${state.drawPreviewText || 'MENGUNDI TIKET...'}</div>
+              ` : latest ? `
+                <div class="py-2 space-y-1">
+                  <div class="inline-block px-3 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-xs">TAHNIAH PEMENANG!</div>
+                  <div class="text-2xl sm:text-3xl font-black text-amber-400">${latest.name}</div>
+                  <div class="font-mono text-sm text-emerald-300">${latest.ticketId} · QR: ${latest.qr} · SIRIM: ${latest.sirim}</div>
+                  <div class="text-xs text-slate-300">No. HP: ${latest.phone} · Plat: ${latest.plate} · Hadiah: <strong>${latest.prize}</strong></div>
+                </div>
+              ` : `
+                <div class="text-sm text-slate-300 py-3">
+                  ${eligibleTickets.length > 0
+                    ? `Terdapat <strong>${eligibleTickets.length} tiket sah</strong> sedia untuk diundi. Pilih kategori hadiah dan klik <strong>Cabut 1 Pemenang</strong>.`
+                    : 'Tiada tiket layak baharu untuk diundi. Sila daftar penyertaan pelanggan terlebih dahulu.'}
+                </div>
+              `}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="txt-main text-sm font-extrabold"><i class="fa-solid fa-crown text-amber-600 mr-1.5"></i> Senarai Pemenang Rasmi (${winners.length} / 22)</h3>
+              ${winners.length === 0 ? `<div class="txt-muted text-xs">Belum ada pemenang dicabut lagi.</div>` : winners.slice().reverse().map((w, i) => `
+                <div class="surface-soft bg-amber-50 border border-amber-300 rounded-xl p-3.5 text-xs space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-black text-amber-900">#${winners.length - i} · ${w.prize}</span>
+                    <span class="font-mono font-bold text-emerald-800">${w.ticketId}</span>
+                  </div>
+                  <div class="font-extrabold text-slate-900 text-sm">${w.name} (${w.phone})</div>
+                  <div class="font-mono text-[11px] text-slate-700">QR: ${w.qr} ↔ SIRIM: ${w.sirim} · Plat: ${w.plate} · ${w.drawnAt}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="txt-main text-sm font-extrabold"><i class="fa-solid fa-ticket text-emerald-600 mr-1.5"></i> Senarai Tiket Peserta Layak (${eligibleTickets.length})</h3>
+              ${eligibleTickets.length === 0 ? `<div class="txt-muted text-xs">Semua tiket sedia ada telah diundi.</div>` : eligibleTickets.slice().reverse().map(t => `
+                <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold">${t.name} <span class="font-mono text-slate-500">(${t.plate})</span></div>
+                    <div class="font-mono text-[11px] text-slate-600">${t.id} · ${t.qr} ↔ ${t.sirim}</div>
+                  </div>
+                  ${badge(t.product, 'cyan')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startLuckyDrawSpin() {
+      const winners = db.drawWinners || [];
+      const selectedPrize = PRIZE_CATEGORIES.find(p => p.id === state.drawPrizeId) || PRIZE_CATEGORIES[0];
+      const wonInCategory = winners.filter(w => w.prizeId === selectedPrize.id || w.prize === selectedPrize.label).length;
+      if (wonInCategory >= selectedPrize.quota) {
+        toast('Kuota Hadiah Penuh', `Kuota ${selectedPrize.quota} pemenang untuk ${selectedPrize.label} telah penuh.`, 'warning');
+        return;
+      }
+
+      const wonIds = new Set(winners.map(w => w.ticketId));
+      const pool = (db.tickets || []).filter(t => !wonIds.has(t.id));
+      if (pool.length === 0) {
+        toast('Tiada Tiket Layak', 'Semua tiket peserta telah pun memenangi cabutan.', 'warning');
+        return;
+      }
+      state.drawSpinning = true;
+      let ticks = 0;
+      const timer = setInterval(() => {
+        const rnd = pool[Math.floor(Math.random() * pool.length)];
+        state.drawPreviewText = `${rnd.id} — ${rnd.name} (${rnd.qr})`;
+        ticks++;
+        render();
+        if (ticks >= 16) {
+          clearInterval(timer);
+          const winnerTicket = pool[Math.floor(Math.random() * pool.length)];
+          const winRec = {
+            id: `WIN-${String((db.drawWinners || []).length + 1).padStart(3, '0')}`,
+            prizeId: selectedPrize.id,
+            ticketId: winnerTicket.id, qr: winnerTicket.qr, sirim: winnerTicket.sirim,
+            name: winnerTicket.name, phone: winnerTicket.phone, plate: winnerTicket.plate,
+            product: winnerTicket.product, prize: selectedPrize.label, drawnAt: nowStr()
+          };
+          if (!Array.isArray(db.drawWinners)) db.drawWinners = [];
+          db.drawWinners.push(winRec);
+          state.drawSpinning = false;
+          state.drawLatestWinner = winRec;
+          saveDB(true);
+          toast('PEMENANG DICABUT!', `${winRec.name} (${winRec.ticketId}) memenangi ${selectedPrize.label}!`, 'success');
+          render();
+        }
+      }, 90);
+    }
+
+    function drawAllRemainingCashWinners() {
+      const cashPrize = PRIZE_CATEGORIES.find(p => p.id === 'PRIZE-CASH100');
+      if (!cashPrize) return;
+      if (!Array.isArray(db.drawWinners)) db.drawWinners = [];
+      const currentCashWinners = db.drawWinners.filter(w => w.prizeId === cashPrize.id || w.prize === cashPrize.label).length;
+      const slots = Math.max(0, cashPrize.quota - currentCashWinners);
+      if (slots <= 0) return;
+
+      const wonIds = new Set(db.drawWinners.map(w => w.ticketId));
+      const pool = (db.tickets || []).filter(t => !wonIds.has(t.id));
+      const toDraw = Math.min(slots, pool.length);
+      if (toDraw === 0) return;
+
+      let lastRec = null;
+      for (let i = 0; i < toDraw; i++) {
+        const idx = Math.floor(Math.random() * pool.length);
+        const picked = pool.splice(idx, 1)[0];
+        lastRec = {
+          id: `WIN-${String(db.drawWinners.length + 1).padStart(3, '0')}`,
+          prizeId: cashPrize.id,
+          ticketId: picked.id, qr: picked.qr, sirim: picked.sirim,
+          name: picked.name, phone: picked.phone, plate: picked.plate,
+          product: picked.product, prize: cashPrize.label, drawnAt: nowStr()
+        };
+        db.drawWinners.push(lastRec);
+      }
+      state.drawLatestWinner = lastRec;
+      saveDB(true);
+      toast('Cabutan Saguhati Selesai!', `${toDraw} pemenang Wang Tunai RM 100 berjaya dicabut!`, 'success');
+      render();
+    }
+
+    /* 1E. LEAD & KOMISEN AFFILIATE (5% / 3%) DI HQ */
+    function renderHQAffiliate() {
+      const refWorkshops = db.workshops.filter(w => w.referredByCode);
+      const pendingPayouts = db.payouts.filter(p => p.status !== 'Dibayar');
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="txt-main text-xl font-black text-slate-900">Lead Rujukan & Komisen Affiliate B2B (5% / 3%)</h2>
+              <p class="txt-muted text-xs text-slate-600">
+                Komisen dikreditkan secara automatik apabila bayaran Invois HQ disahkan (<strong>5% Belian Pertama</strong>, <strong>3% Belian Ulangan</strong>).
+              </p>
+            </div>
+            <div class="flex gap-2">
+              ${badge(`Bengkel Rujukan: ${refWorkshops.length}`, 'blue')}
+              ${badge(`Transaksi Komisen: ${db.affiliateLedger.length}`, 'emerald')}
+            </div>
+          </div>
+
+          <!-- SENARAI BENGKEL RUJUKAN -->
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h3 class="txt-main text-sm font-extrabold"><i class="fa-solid fa-handshake text-amber-600 mr-1.5"></i> Senarai Bengkel Rujukan Agen / Rakan Bengkel (${refWorkshops.length})</h3>
+            ${refWorkshops.length === 0 ? `<div class="txt-muted text-xs">Belum ada bengkel rujukan direkodkan.</div>` : refWorkshops.map(w => `
+              <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <div class="font-extrabold">${w.name} <span class="font-mono text-slate-500">(${w.city}, ${w.state})</span></div>
+                  <div class="txt-muted">Kod Rujukan: <strong class="font-mono text-amber-700">${w.referredByCode}</strong> · Belian Disahkan: <strong>${w.purchaseCount || 0}x</strong> (${(w.purchaseCount || 0) === 0 ? 'Kadar Seterusnya: 5%' : 'Kadar Seterusnya: 3%'})</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${badge(w.status, w.status === 'Aktif' ? 'emerald' : 'amber')}
+                  ${w.status !== 'Aktif' ? `<button type="button" onclick="approveWorkshop('${w.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Luluskan</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- LEJAR KOMISEN & KELULUSAN PAYOUT -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="txt-main text-sm font-extrabold"><i class="fa-solid fa-coins text-emerald-600 mr-1.5"></i> Lejar Komisen B2B (${db.affiliateLedger.length})</h3>
+              ${db.affiliateLedger.slice().reverse().map(c => `
+                <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold">${c.agentName} <span class="font-mono text-slate-500">(${c.agentCode})</span></div>
+                    <div class="txt-muted">${c.workshopName} · ${c.invId} · ${c.type}</div>
+                  </div>
+                  <strong class="text-emerald-700 font-mono">+RM ${c.commission.toFixed(2)}</strong>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="txt-main text-sm font-extrabold"><i class="fa-solid fa-money-bill-transfer text-cyan-700 mr-1.5"></i> Permohonan & Rekod Payout (${db.payouts.length})</h3>
+              ${db.payouts.slice().reverse().map(p => `
+                <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold">${p.agentName} (${p.agentCode}) — <span class="text-emerald-700">RM ${p.amount.toFixed(2)}</span></div>
+                    <div class="txt-muted">${p.bank} · ${p.date}</div>
+                  </div>
+                  ${p.status !== 'Dibayar' ? `
+                    <button type="button" onclick="approveHQPayout('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Lulus & Bayar</button>
+                  ` : badge('Dibayar', 'emerald')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function approveHQPayout(payId) {
+      const p = db.payouts.find(x => x.id === payId);
+      if (!p) return;
+      p.status = 'Dibayar';
+      saveDB(true);
+      toast('Payout Diluluskan!', `Bayaran RM ${p.amount.toFixed(2)} kepada ${p.agentCode} ditandakan sebagai Dibayar.`, 'success');
+      render();
+    }
+
+    /* 1F. JEJAK BOTOL & GOOGLE SHEETS SYNC (7 TAB) */
+    function getAppsScript7TabCode() {
+      return `// LUBRIMAXX BUSINESS PRO V4.2 — GOOGLE APPS SCRIPT (7 TAB)
+function doPost(e) {
+  try {
+    var p = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    var sh1 = getSheet(ss, 'Stok_Kotak_HQ', ['ID_Kotak', 'Tarikh', 'SKU', 'Kotak', 'Botol_Per_Kotak', 'Jumlah_Botol', 'Baki_Botol', 'Batch']);
+    if (p.boxStock && p.boxStock.length) {
+      clearBody(sh1, 8);
+      sh1.getRange(2, 1, p.boxStock.length, 8).setValues(p.boxStock.map(function(b) {
+        return [b.id, b.date, b.sku, b.boxes, b.perBox, b.totalBottles, b.remainBottles, b.batch];
+      }));
+    }
+
+    var sh2 = getSheet(ss, 'Inventori_Botol', ['Siri_QR', 'No_SIRIM', 'SKU', 'ID_DO', 'ID_Bengkel', 'Status', 'Pelanggan', 'No_Plat', 'Odometer_KM', 'Model_Kereta', 'No_Resit', 'Tiket_Umrah']);
+    if (p.bottles && p.bottles.length) {
+      clearBody(sh2, 12);
+      sh2.getRange(2, 1, p.bottles.length, 12).setValues(p.bottles.map(function(b) {
+        return [
+          b.qr, b.sirim, b.sku, b.doId || '-', b.workshopId || '-', b.status,
+          b.customer ? b.customer.name : '-',
+          b.customer ? b.customer.plate : '-',
+          b.customer && b.customer.odometerKm ? b.customer.odometerKm : '-',
+          b.customer && b.customer.carModel ? b.customer.carModel : '-',
+          b.receiptNo || '-', b.ticketId || '-'
+        ];
+      }));
+    }
+
+    var sh3 = getSheet(ss, 'DO_dan_Invois', ['No_Order', 'No_DO', 'No_Invois', 'Resit_HQ', 'ID_Bengkel', 'SKU', 'Kotak', 'Botol', 'Jumlah_RM', 'Status_DO', 'Status_Bayar', 'Kaedah', 'Rujukan', 'Tarikh']);
+    if (p.orders && p.orders.length) {
+      clearBody(sh3, 14);
+      sh3.getRange(2, 1, p.orders.length, 14).setValues(p.orders.map(function(o) {
+        return [o.id, o.doId || '-', o.invId || '-', o.receiptId || '-', o.workshopId, o.sku, o.boxes, o.targetBottles, o.amount, o.doStatus, o.payStatus, o.payMethod || '-', o.payRef || '-', o.createdAt];
+      }));
+    }
+
+    var sh4 = getSheet(ss, 'Direktori_Bengkel', ['ID', 'Nama_Bengkel', 'Pemilik', 'SSM', 'No_HP', 'Negeri', 'Bandar', 'Alamat', 'Kod_Afiliat', 'Kod_Rujukan', 'Printer_Sticker', 'Status']);
+    if (p.workshops && p.workshops.length) {
+      clearBody(sh4, 12);
+      sh4.getRange(2, 1, p.workshops.length, 12).setValues(p.workshops.map(function(w) {
+        return [w.id, w.name, w.owner, w.ssm || '-', w.phone, w.state, w.city, w.address, w.affCode, w.referredByCode || '-', w.printerLoan ? 'Ya' : 'Tidak', w.status];
+      }));
+    }
+
+    var sh5 = getSheet(ss, 'Transaksi_Afiliat', ['ID', 'Tarikh', 'Kod_Agen', 'Nama_Agen', 'Bengkel', 'No_Invois', 'Jenis', 'Nilai_RM', 'Kadar_%', 'Komisen_RM']);
+    if (p.affiliateLedger && p.affiliateLedger.length) {
+      clearBody(sh5, 10);
+      sh5.getRange(2, 1, p.affiliateLedger.length, 10).setValues(p.affiliateLedger.map(function(a) {
+        return [a.id, a.date, a.agentCode, a.agentName, a.workshopName, a.invId, a.type, a.amount, a.rate, a.commission];
+      }));
+    }
+
+    var sh6 = getSheet(ss, 'Tiket_Umrah', ['ID_Tiket', 'Siri_QR', 'No_SIRIM', 'Nama', 'No_HP', 'No_Plat', 'Produk', 'Tarikh']);
+    if (p.tickets && p.tickets.length) {
+      clearBody(sh6, 8);
+      sh6.getRange(2, 1, p.tickets.length, 8).setValues(p.tickets.map(function(t) {
+        return [t.id, t.qr, t.sirim, t.name, t.phone, t.plate, t.product, t.date];
+      }));
+    }
+
+    var sh7 = getSheet(ss, 'Permohonan_Payout', ['ID', 'Tarikh', 'Kod_Agen', 'Nama_Agen', 'Jumlah_RM', 'Bank', 'Status']);
+    if (p.payouts && p.payouts.length) {
+      clearBody(sh7, 7);
+      sh7.getRange(2, 1, p.payouts.length, 7).setValues(p.payouts.map(function(x) {
+        return [x.id, x.date, x.agentCode, x.agentName, x.amount, x.bank, x.status];
+      }));
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, syncedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, service: 'LUBRIMAXX V4.2 API (7 TABS)' })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function getSheet(ss, name, headers) {
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+  }
+  return sh;
+}
+
+function clearBody(sh, cols) {
+  var last = sh.getLastRow();
+  if (last > 1) sh.getRange(2, 1, last - 1, cols).clearContent();
+}`;
+    }
+
+    function renderHQSheets() {
+      const q = (state.traceQ || '').toLowerCase();
+      const bottles = db.bottles.filter(b =>
+        !q || b.qr.toLowerCase().includes(q) || b.sirim.toLowerCase().includes(q) || (b.customer && b.customer.name.toLowerCase().includes(q))
+      );
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="txt-main text-xl font-black text-slate-900">Jejak Status Botol & Google Sheets Sync (7 Tab)</h2>
+            <p class="txt-muted text-xs text-slate-600">Semak status setiap botol (Dalam DO → Di Bengkel → Terjual → Terjual & Disahkan) dan segerakkan ke Google Sheets.</p>
+          </div>
+
+          <div class="surface-card bg-white border border-emerald-300 rounded-2xl p-5 shadow-sm space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-emerald-700"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Status: ${db.sheets.status}</span>
+              <label class="flex items-center gap-2 font-semibold cursor-pointer">
+                <input type="checkbox" ${db.sheets.autoSync ? 'checked' : ''} onchange="db.sheets.autoSync=this.checked;saveDB(false);" class="accent-emerald-600 w-4 h-4" />
+                <span>Auto-Sync setiap transaksi</span>
+              </label>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="sheetsUrlInput" type="url" value="${db.sheets.url}" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono" />
+              <button type="button" onclick="db.sheets.url=document.getElementById('sheetsUrlInput').value.trim();saveDB(false);toast('Disimpan','URL Google Sheets dikemas kini.','success');"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold">Simpan URL</button>
+              <button type="button" onclick="pushSheets(false)" ${state.isSyncing ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+                ${state.isSyncing ? 'Menghantar...' : 'Push 7 Tab Sekarang'}
+              </button>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button type="button" onclick="copyText(getAppsScript7TabCode(),'Kod Apps Script (7 Tab)')" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 font-bold">
+                <i class="fa-solid fa-copy mr-1"></i> Salin Kod Apps Script (7 Tab)
+              </button>
+            </div>
+          </div>
+
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="txt-main text-sm font-extrabold">Jejak Status Setiap Botol (${bottles.length})</h3>
+              <input type="text" value="${state.traceQ}" oninput="state.traceQ=this.value;render();" placeholder="Cari Siri QR / No. SIRIM / Pelanggan..."
+                class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-64" />
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-700 uppercase text-[11px]">
+                  <tr>
+                    <th class="px-4 py-3">Siri QR & No. SIRIM</th>
+                    <th class="px-4 py-3">SKU & Bengkel</th>
+                    <th class="px-4 py-3">Pelanggan & Kenderaan</th>
+                    <th class="px-4 py-3">Status Botol</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${bottles.slice().reverse().map(b => {
+                    const ws = getWs(b.workshopId);
+                    const clr = b.status === 'Terjual & Disahkan' ? 'emerald' : b.status.startsWith('Terjual') ? 'amber' : b.status === 'Di Bengkel' ? 'cyan' : 'blue';
+                    return `
+                      <tr>
+                        <td class="px-4 py-3 font-mono"><strong>${b.qr}</strong><br/><span class="text-slate-500">${b.sirim}</span></td>
+                        <td class="px-4 py-3">${getProd(b.sku).short}<br/><span class="text-slate-500">${ws ? ws.name : '-'}</span></td>
+                        <td class="px-4 py-3">${b.customer ? `${b.customer.name} (${b.customer.plate})` : '-'} ${b.ticketId ? `<br/><span class="font-mono font-bold text-emerald-700">${b.ticketId}</span>` : ''}</td>
+                        <td class="px-4 py-3">${badge(b.status, clr)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function pushSheets(silent = false) {
+      const url = db.sheets && db.sheets.url;
+      if (!url) return;
+      state.isSyncing = true;
+      if (!silent) render();
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            boxStock: db.boxStock,
+            bottles: db.bottles,
+            orders: db.orders,
+            workshops: db.workshops,
+            affiliateLedger: db.affiliateLedger,
+            tickets: db.tickets,
+            payouts: db.payouts
+          })
+        });
+        const txt = await res.text();
+        const data = JSON.parse(txt);
+        if (data && data.ok) {
+          db.sheets.status = `Disahkan Masuk (${nowStr()})`;
+          saveDB(false);
+          if (!silent) toast('Disahkan Masuk ke Google Sheets!', 'Kesemua 7 tab berjaya dikemas kini.', 'success');
+        }
+      } catch (e) {
+        db.sheets.status = `Ralat Sync (${nowStr()})`;
+        saveDB(false);
+        if (!silent) toast('Ralat Sync', 'Pastikan kod Apps Script 7 Tab telah di-Deploy (Anyone).', 'error');
+      } finally {
+        state.isSyncing = false;
+        if (!silent) render();
+      }
+    }
+
+    /*************************************************************************
+     * PERANAN 2: RAKAN BENGKEL
+     *************************************************************************/
+    function renderBengkel() {
+      const t = state.tab.bengkel;
+      const ws = getWs(state.activeWorkshopId);
+
+      const header = `
+        <div class="surface-card bg-white border border-cyan-300 rounded-2xl p-4 mb-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-extrabold text-cyan-700 uppercase">Panel Rakan Bengkel Aktif</div>
+            <div class="txt-main text-base font-black">${ws.name} <span class="font-mono text-xs text-slate-500">(${ws.affCode})</span></div>
+            <div class="txt-muted text-xs">${ws.city}, ${ws.state} · Komisen Jualan: <strong>RM ${(ws.salesCommission || 0).toFixed(2)}</strong> · Komisen Afiliat: <strong>RM ${(ws.commissionBalance || 0).toFixed(2)}</strong></div>
+          </div>
+          <select onchange="state.activeWorkshopId=this.value;render();" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+            ${db.workshops.map(w => `<option value="${w.id}" ${w.id === ws.id ? 'selected' : ''}>${w.name}</option>`).join('')}
+          </select>
+        </div>
+      `;
+
+      if (t === 'stok') {
+        const wsOrders = db.orders.filter(o => o.workshopId === ws.id && o.doStatus !== 'Sedang Diimbas');
+        const stockBottles = db.bottles.filter(b => b.workshopId === ws.id && b.status === 'Di Bengkel');
+        return `
+          ${header}
+          <div class="space-y-6">
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="txt-main text-sm font-extrabold"><i class="fa-solid fa-truck-ramp-box text-amber-600 mr-1.5"></i> DO & Invois Daripada HQ (${wsOrders.length})</h3>
+              ${wsOrders.length === 0 ? `<div class="txt-muted text-xs">Tiada penghantaran DO daripada HQ buat masa ini.</div>` : wsOrders.slice().reverse().map(ord => `
+                <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div>
+                    <div class="font-mono font-black text-sm">${ord.doId} · ${ord.invId}</div>
+                    <div>${getProd(ord.sku).name} · ${ord.boxes} Kotak (${ord.targetBottles} Botol) — <strong>RM ${ord.amount.toFixed(2)}</strong></div>
+                    <div class="mt-1 flex gap-1.5">
+                      ${badge(ord.doStatus, ord.doStatus === 'Diterima Bengkel' ? 'emerald' : 'amber')}
+                      ${badge(ord.payStatus, ord.payStatus === 'Sudah Bayar' ? 'emerald' : 'slate')}
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="openPrintOrderDoc('${ord.id}','do')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Cetak DO</button>
+                    <button type="button" onclick="openPrintOrderDoc('${ord.id}','inv')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold">Invois</button>
+                    ${ord.receiptId ? `<button type="button" onclick="openPrintOrderDoc('${ord.id}','resit')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold">Resit HQ</button>` : ''}
+                    ${ord.doStatus !== 'Diterima Bengkel' ? `
+                      <button type="button" onclick="workshopConfirmDO('${ord.id}')" class="px-3.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold">
+                        Sahkan Terima DO → Masuk Stok
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="txt-main text-sm font-extrabold">Stok Botol Live Di Bengkel (${stockBottles.length} Botol)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                ${stockBottles.map(b => `
+                  <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono">
+                    <div class="font-extrabold text-emerald-700">${b.qr}</div>
+                    <div class="text-slate-600">SIRIM: ${b.sirim}</div>
+                    <div class="font-sans font-bold mt-1">${getProd(b.sku).short}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (t === 'jual') {
+        const stockBottles = db.bottles.filter(b => b.workshopId === ws.id && b.status === 'Di Bengkel');
+        const soldBottles = db.bottles.filter(b => b.workshopId === ws.id && b.status.startsWith('Terjual'));
+        return `
+          ${header}
+          <div class="space-y-6">
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <h3 class="txt-main text-sm font-extrabold mb-3"><i class="fa-solid fa-cash-register text-emerald-600 mr-1.5"></i> Rekod Jualan & Jana Resit Pelanggan</h3>
+              ${stockBottles.length === 0 ? `<div class="txt-muted text-xs">Tiada stok botol di bengkel untuk dijual. Sila sahkan terima DO daripada HQ dahulu.</div>` : `
+                <form onsubmit="handleWorkshopSell(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <select id="sellQr" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono">
+                    ${stockBottles.map(b => `<option value="${b.qr}">${b.qr} (${b.sirim}) — ${getProd(b.sku).name}</option>`).join('')}
+                  </select>
+                  <input id="sellCustName" type="text" required placeholder="Nama Pelanggan" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                  <input id="sellCustPhone" type="text" required placeholder="No. HP Pelanggan" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                  <input id="sellCustPlate" type="text" required placeholder="No. Plat Kereta (cth: VAB 1234)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 uppercase font-mono" />
+                  <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+                    Sahkan Jualan & Jana Resit Bengkel (+RM 15 Komisen)
+                  </button>
+                </form>
+              `}
+            </div>
+
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="txt-main text-sm font-extrabold">Sejarah Jualan Bengkel (${soldBottles.length})</h3>
+              ${soldBottles.slice().reverse().map(b => `
+                <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="font-bold">${b.customer ? b.customer.name : '-'} <span class="font-mono">(${b.customer ? b.customer.plate : '-'})</span></div>
+                    <div class="font-mono text-slate-600">${b.qr} ↔ ${b.sirim} · Resit: ${b.receiptNo}</div>
+                  </div>
+                  <button type="button" onclick="openPrintRetailReceipt('${b.qr}')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-amber-400 font-bold">
+                    <i class="fa-solid fa-print mr-1"></i> Cetak Resit
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (t === 'afiliat') {
+        const myRefs = db.workshops.filter(w => w.referredByCode === ws.affCode);
+        const myComms = db.affiliateLedger.filter(c => c.agentCode === ws.affCode);
+        const link = `https://poetic-dango-c7d428.netlify.app/?ref=${ws.affCode}`;
+        const waText = encodeURIComponent(`Salam tuan, saya ingin perkenalkan *LUBRIMAXX BUSINESS PRO* untuk bengkel tuan.\n\n5 Kelebihan Rakan Bengkel:\n- ${INCENTIVES.join('\n- ')}\n\nDaftar di pautan rujukan saya (${ws.affCode}): ${link}`);
+        return `
+          ${header}
+          <div class="space-y-6">
+            <div class="surface-card bg-white border border-amber-300 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">PROGRAM AFFILIATE B2B · 5% PERTAMA / 3% ULANGAN</span>
+                <h3 class="txt-main text-base font-black mt-1">Kod Afiliat Bengkel Anda: ${ws.affCode}</h3>
+                <p class="txt-muted text-xs">Perkenalkan bengkel kenalan kepada HQ — terima <strong>5%</strong> pada belian pertama & <strong>3%</strong> berulang pada setiap belian seterusnya!</p>
+              </div>
+              <div class="flex gap-2 text-xs">
+                <button type="button" onclick="copyText('${link}','Pautan Affiliate')" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 font-bold">Salin Link</button>
+                <a href="https://wa.me/?text=${waText}" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold"><i class="fa-brands fa-whatsapp mr-1"></i> Kongsi WA</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4">
+                <div class="txt-muted text-xs">Baki Komisen Boleh Tuntut</div>
+                <div class="text-2xl font-black text-emerald-700 mt-1">RM ${(ws.commissionBalance || 0).toFixed(2)}</div>
+              </div>
+              <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4">
+                <div class="txt-muted text-xs">Jumlah Komisen Terkumpul</div>
+                <div class="text-2xl font-black text-amber-700 mt-1">RM ${(ws.commissionTotal || 0).toFixed(2)}</div>
+              </div>
+              <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4">
+                <div class="txt-muted text-xs">Bengkel Rujukan Anda</div>
+                <div class="text-2xl font-black txt-main mt-1">${myRefs.length} Bengkel</div>
+              </div>
+            </div>
+
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <h3 class="txt-main text-sm font-extrabold mb-3">Perkenal / Daftar Bengkel Kenalan Kepada HQ</h3>
+              <form onsubmit="handleWorkshopReferLead(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <input id="refWsName" type="text" required placeholder="Nama Bengkel Kenalan" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                <input id="refWsOwner" type="text" required placeholder="Nama Pemilik" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                <input id="refWsPhone" type="text" required placeholder="No. HP / WhatsApp" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                <select id="refWsState" class="px-3.5 py-2.5 rounded-xl border border-slate-300">${STATES.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+                <input id="refWsCity" type="text" required placeholder="Bandar" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                <input id="refWsAddr" type="text" required placeholder="Alamat Ringkas" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">
+                  Hantar Rujukan ke HQ (Kunci Komisen 5% / 3%)
+                </button>
+              </form>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+                <h3 class="txt-main text-sm font-extrabold">Bengkel Rujukan Anda (${myRefs.length})</h3>
+                ${myRefs.map(r => `
+                  <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between text-xs">
+                    <div><strong>${r.name}</strong><br/><span class="txt-muted">${r.city}, ${r.state}</span></div>
+                    ${badge(r.status, r.status === 'Aktif' ? 'emerald' : 'amber')}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                <h3 class="txt-main text-sm font-extrabold">Rekod Komisen & Mohon Payout (${myComms.length})</h3>
+                ${myComms.map(c => `
+                  <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs flex justify-between">
+                    <div><strong>${c.workshopName}</strong> (${c.type})<br/><span class="txt-muted">${c.invId} · ${c.date}</span></div>
+                    <strong class="text-emerald-700">+RM ${c.commission.toFixed(2)}</strong>
+                  </div>
+                `).join('')}
+                <form onsubmit="handleWorkshopPayout(event)" class="flex gap-2 pt-2 text-xs">
+                  <input id="wsPayBank" type="text" required placeholder="Nama Bank & No. Akaun (Min RM 10)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300" />
+                  <button type="submit" ${(ws.commissionBalance || 0) < 10 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-emerald-600 disabled:opacity-40 text-white font-bold">Mohon Payout</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (t === 'profil') {
+        return `
+          ${header}
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <h3 class="txt-main text-sm font-extrabold mb-3">Profil & Waktu Operasi Bengkel</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div><strong>Nama Bengkel:</strong> ${ws.name}</div>
+              <div><strong>Pemilik:</strong> ${ws.owner}</div>
+              <div><strong>No. HP:</strong> ${ws.phone}</div>
+              <div><strong>Waktu Operasi:</strong> ${ws.hours}</div>
+              <div class="sm:col-span-2"><strong>Alamat:</strong> ${ws.address}, ${ws.city}, ${ws.state}</div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function workshopConfirmDO(ordId) {
+      const ord = db.orders.find(o => o.id === ordId);
+      if (!ord) return;
+      ord.doStatus = 'Diterima Bengkel';
+      db.bottles.forEach(b => {
+        if (b.doId === ord.doId && b.status === 'Dalam DO ke Bengkel') b.status = 'Di Bengkel';
+      });
+      saveDB(true);
+      toast('DO Disahkan!', `Semua ${ord.targetBottles} botol kini masuk stok live bengkel.`, 'success');
+      render();
+    }
+
+    function handleWorkshopSell(e) {
+      e.preventDefault();
+      const qr = document.getElementById('sellQr').value;
+      const name = document.getElementById('sellCustName').value.trim();
+      const phone = document.getElementById('sellCustPhone').value.trim();
+      const plate = document.getElementById('sellCustPlate').value.trim().toUpperCase();
+      const b = db.bottles.find(x => x.qr === qr);
+      const ws = getWs(state.activeWorkshopId);
+      if (!b) return;
+
+      const receiptNo = `RES-BKL-${String(100 + db.bottles.filter(x => x.receiptNo).length)}`;
+      b.status = 'Terjual (Belum Tebus)';
+      b.customer = { name, phone, plate };
+      b.receiptNo = receiptNo;
+      b.soldAt = nowStr();
+      ws.salesCommission = (ws.salesCommission || 0) + 15;
+      ws.salesPoints = (ws.salesPoints || 0) + 100;
+
+      saveDB(true);
+      toast('Jualan Direkodkan!', `Resit ${receiptNo} dijana & +RM 15 komisen dikreditkan.`, 'success');
+      render();
+    }
+
+    function handleWorkshopReferLead(e) {
+      e.preventDefault();
+      const ws = getWs(state.activeWorkshopId);
+      const name = document.getElementById('refWsName').value.trim();
+      const owner = document.getElementById('refWsOwner').value.trim();
+      const phone = document.getElementById('refWsPhone').value.trim();
+      const wsState = document.getElementById('refWsState').value;
+      const city = document.getElementById('refWsCity').value.trim();
+      const address = document.getElementById('refWsAddr').value.trim();
+
+      const newId = `WS-${String(db.workshops.length + 1).padStart(2, '0')}`;
+      db.workshops.push({
+        id: newId, name, owner, ssm: '', phone, email: '', state: wsState, city, address,
+        hours: 'Isnin - Sabtu (9:00 PG - 6:00 PTG)', mapsUrl: `https://maps.google.com/?q=${encodeURIComponent(name)}`,
+        affCode: `AFF-BKL-${800 + db.workshops.length + 1}`, referredByCode: ws.affCode,
+        printerLoan: true, status: 'Menunggu Kelulusan', purchaseCount: 0,
+        commissionBalance: 0, commissionTotal: 0, salesCommission: 0, salesPoints: 0
+      });
+      saveDB(true);
+      toast('Rujukan Dihantar ke HQ!', `${name} dikunci di bawah kod ${ws.affCode} (5%/3%).`, 'success');
+      render();
+    }
+
+    function handleWorkshopPayout(e) {
+      e.preventDefault();
+      const ws = getWs(state.activeWorkshopId);
+      const bank = document.getElementById('wsPayBank').value.trim();
+      if ((ws.commissionBalance || 0) < 10) return;
+      const amt = ws.commissionBalance;
+      ws.commissionBalance = 0;
+      db.payouts.push({
+        id: `PAY-${String(db.payouts.length + 1).padStart(3, '0')}`,
+        date: nowStr(), agentCode: ws.affCode, agentName: ws.name, amount: amt, bank, status: 'Menunggu Kelulusan HQ'
+      });
+      saveDB(true);
+      toast('Payout Dimohon!', `Permohonan RM ${amt.toFixed(2)} dihantar ke HQ.`, 'success');
+      render();
+    }
+
+    /*************************************************************************
+     * PERANAN 3: PENGGUNA
+     *************************************************************************/
+    function renderPengguna() {
+      const t = state.tab.pengguna;
+      if (t === 'cari') return renderPenggunaCari();
+      if (t === 'umrah') return renderPenggunaUmrah();
+      if (t === 'tiket') return renderPenggunaTiket();
+      if (t === 'mohon') return renderPenggunaMohonBengkel();
+      if (t === 'afiliat') return renderPenggunaAffiliate();
+      return renderPenggunaCari();
+    }
+
+    function renderPenggunaCari() {
+      const f = state.locator;
+      const list = db.workshops.filter(w => {
+        if (w.status !== 'Aktif') return false;
+        const matchState = f.state === 'Semua' || w.state === f.state;
+        const q = (f.q || '').toLowerCase();
+        const matchQ = !q || w.name.toLowerCase().includes(q) || w.city.toLowerCase().includes(q) || w.state.toLowerCase().includes(q);
+        const stock = getWsStockCount(w.id, f.sku);
+        const matchStock = !f.inStockOnly || stock > 0;
+        return matchState && matchQ && matchStock;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="txt-main text-xl font-black text-slate-900">Cari Rakan Bengkel & Stok LUBRIMAXX Live</h2>
+            <p class="txt-muted text-xs text-slate-600">Semak stok minyak pelincir tulen secara masa nyata sebelum ke bengkel.</p>
+          </div>
+
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <input type="text" value="${f.q}" oninput="state.locator.q=this.value;render();" placeholder="Cari nama bengkel / bandar..." class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <select onchange="state.locator.state=this.value;render();" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+              <option value="Semua">Semua Negeri</option>
+              ${STATES.map(s => `<option value="${s}" ${f.state === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <select onchange="state.locator.sku=this.value;render();" class="px-3.5 py-2.5 rounded-xl border border-slate-300">
+              <option value="ALL">Semua SKU</option>
+              ${PRODUCTS.map(p => `<option value="${p.id}" ${f.sku === p.id ? 'selected' : ''}>${p.short}</option>`).join('')}
+            </select>
+            <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 cursor-pointer font-semibold">
+              <input type="checkbox" ${f.inStockOnly ? 'checked' : ''} onchange="state.locator.inStockOnly=this.checked;render();" class="accent-emerald-600 w-4 h-4" />
+              <span>Ada Stok Sahaja</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(w => {
+              const stock = getWsStockCount(w.id, f.sku);
+              const waNum = '60' + w.phone.replace(/[^0-9]/g, '').replace(/^0/, '');
+              return `
+                <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5 text-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="txt-main font-extrabold text-sm">${w.name}</div>
+                      <div class="text-amber-700 font-bold">${w.city}, ${w.state}</div>
+                    </div>
+                    ${badge(stock > 0 ? `${stock} Botol Ada Stok` : 'Hubungi Bengkel', stock > 0 ? 'emerald' : 'slate')}
+                  </div>
+                  <div class="txt-muted">${w.address}</div>
+                  <div class="txt-muted"><i class="fa-solid fa-clock mr-1"></i>${w.hours}</div>
+                  <div class="grid grid-cols-3 gap-2 pt-2 font-bold text-center">
+                    <a href="https://wa.me/${waNum}?text=${encodeURIComponent('Hai, saya ingin semak stok LUBRIMAXX di ' + w.name)}" target="_blank" class="py-2 rounded-xl bg-emerald-600 text-white"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>
+                    <a href="tel:${w.phone.replace(/[^0-9+]/g, '')}" class="py-2 rounded-xl bg-blue-600 text-white"><i class="fa-solid fa-phone mr-1"></i>Call</a>
+                    <a href="${w.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(w.name + ' ' + w.city)}`}" target="_blank" class="py-2 rounded-xl bg-amber-500 text-slate-950"><i class="fa-solid fa-map-pin mr-1"></i>Maps</a>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function findMatchedBottleForClaim() {
+      const qVal = (state.claimForm.qrOrSerial || '').trim().toUpperCase();
+      const sVal = (state.claimForm.sirim || '').trim().toUpperCase();
+      if (!qVal || !sVal) return null;
+      return db.bottles.find(b => b.qr === qVal && b.sirim === sVal) || null;
+    }
+
+    function renderPenggunaUmrah() {
+      const cf = state.claimForm;
+      const matched = findMatchedBottleForClaim();
+      const hasSystemReceipt = Boolean(matched && matched.receiptNo);
+      const matchedWs = matched ? getWs(matched.workshopId) : null;
+      const matchedProd = matched ? getProd(matched.sku) : null;
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="txt-main text-xl font-black text-slate-900">Pendaftaran Pembelian, Rekod Servis & Cabutan Bertuah</h2>
+            <p class="txt-muted text-xs text-slate-600">
+              Padankan <strong>QR / Nombor Siri</strong> dan <strong>No. SIRIM</strong> botol untuk menyertai Cabutan Bertuah Umrah 2027 & menyimpan rekod servis kenderaan anda.
+            </p>
+          </div>
+
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <form onsubmit="handleCustomerClaimSubmit(event)" class="space-y-5 text-xs">
+              <!-- BAHAGIAN 1: PENGESAHAN BOTOL & AUTO-ISI BENGKEL -->
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm text-amber-700">1. Pengesahan QR / Nombor Siri & No. SIRIM Botol</div>
+                  <button type="button" onclick="openQRCameraScanner()"
+                    class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-xs shadow flex items-center gap-1.5">
+                    <i class="fa-solid fa-camera"></i> Imbas QR Kamera
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block font-bold mb-1">QR atau Nombor Siri Botol *</label>
+                    <div class="flex gap-1.5">
+                      <input type="text" required value="${cf.qrOrSerial}" oninput="state.claimForm.qrOrSerial=this.value;render();"
+                        placeholder="cth: QR-LMX-1002" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono uppercase" />
+                      <button type="button" onclick="openQRCameraScanner()" title="Buka Kamera QR"
+                        class="px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black shrink-0">
+                        <i class="fa-solid fa-qrcode"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-bold mb-1">No. SIRIM pada Botol *</label>
+                    <input type="text" required value="${cf.sirim}" oninput="state.claimForm.sirim=this.value;render();"
+                      placeholder="cth: SRM-880002" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono uppercase" />
+                  </div>
+                  <div>
+                    <label class="block font-bold mb-1">Sampel Ujian Pantas</label>
+                    <select onchange="applySampleClaim(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+                      <option value="">-- Pilih Sampel --</option>
+                      ${db.bottles.filter(b => !b.ticketId).slice(0, 3).map(b => `<option value="${b.qr}|${b.sirim}">Sah (${b.receiptNo ? 'Ada Resit' : 'Tiada Resit'}): ${b.qr}</option>`).join('')}
+                      <option value="QR-LMX-1002|SRM-999999">Uji SIRIM Tidak Sepadan</option>
+                      <option value="QR-LMX-1001|SRM-880001">Uji Sudah Ditebus (QR-LMX-1001)</option>
+                    </select>
+                  </div>
+                </div>
+
+                ${matched ? `
+                  <div class="surface-soft bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                    <div><span class="text-slate-500">Tarikh Pembelian:</span><br/><strong>${matched.soldAt || nowStr()}</strong></div>
+                    <div><span class="text-slate-500">Nama Bengkel:</span><br/><strong>${matchedWs ? matchedWs.name : '-'}</strong></div>
+                    <div><span class="text-slate-500">No. Resit Sistem:</span><br/><strong class="font-mono">${hasSystemReceipt ? matched.receiptNo : 'Belum direkod bengkel'}</strong></div>
+                    <div><span class="text-slate-500">SKU & Kuantiti:</span><br/><strong>${matchedProd ? matchedProd.short : matched.sku} · 1 Botol</strong></div>
+                    <div class="col-span-2"><span class="text-slate-500">Padanan QR ↔ SIRIM:</span><br/><strong class="font-mono text-emerald-800">${matched.qr} ↔ ${matched.sirim} (SAH)</strong></div>
+                  </div>
+                ` : ''}
+
+                ${!hasSystemReceipt ? `
+                  <div class="surface-soft bg-amber-50 border border-amber-300 rounded-xl p-3.5 space-y-2.5">
+                    <div class="font-extrabold text-amber-900">
+                      <i class="fa-solid fa-receipt mr-1"></i> Resit belum direkodkan dalam sistem — Sila masukkan Nombor Resit atau muat naik gambar resit:
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label class="block font-bold mb-1">Nombor Resit Pembelian</label>
+                        <input type="text" value="${cf.manualReceiptNo}" oninput="state.claimForm.manualReceiptNo=this.value;"
+                          placeholder="cth: INV-88210" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-mono" />
+                      </div>
+                      <div>
+                        <label class="block font-bold mb-1">Gambar Resit (Pilihan jika ada No. Resit)</label>
+                        <input type="file" accept="image/*" onchange="if(this.files[0]){state.claimForm.receiptFileName=this.files[0].name;render();}"
+                          class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white" />
+                        ${cf.receiptFileName ? `<div class="text-[11px] text-emerald-700 font-bold mt-1">Fail dipilih: ${cf.receiptFileName}</div>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- BAHAGIAN 2: MAKLUMAT PELANGGAN & CABUTAN BERTUAH -->
+              <div class="space-y-3 pt-3 border-t border-slate-200">
+                <div class="font-extrabold text-sm text-emerald-700">2. Maklumat Pelanggan & Cabutan Bertuah</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block font-bold mb-1">Nama Penuh *</label>
+                    <input type="text" required value="${cf.name}" oninput="state.claimForm.name=this.value;" placeholder="Nama penuh anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                  </div>
+                  <div>
+                    <label class="block font-bold mb-1">Nombor Telefon / WhatsApp *</label>
+                    <input type="text" required value="${cf.phone}" oninput="state.claimForm.phone=this.value;" placeholder="cth: 012-345 6789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                  </div>
+                  <div>
+                    <label class="block font-bold mb-1">Sertai Cabutan Bertuah? *</label>
+                    <select onchange="state.claimForm.joinLuckyDraw=this.value;render();" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
+                      <option value="Ya" ${cf.joinLuckyDraw === 'Ya' ? 'selected' : ''}>Ya — Sertai Cabutan Bertuah Umrah 2027</option>
+                      <option value="Tidak" ${cf.joinLuckyDraw === 'Tidak' ? 'selected' : ''}>Tidak — Daftar Pembelian / Servis Sahaja</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BAHAGIAN 3: REKOD SERVIS KERETA (PILIHAN) -->
+              <div class="space-y-3 pt-3 border-t border-slate-200">
+                <label class="flex items-center gap-2.5 cursor-pointer font-extrabold text-sm text-cyan-800">
+                  <input type="checkbox" ${cf.wantServiceRecord ? 'checked' : ''} onchange="state.claimForm.wantServiceRecord=this.checked;render();" class="w-4 h-4 accent-cyan-600" />
+                  <span>3. Simpan Rekod Servis Kereta (Pilihan)</span>
+                </label>
+
+                ${cf.wantServiceRecord ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label class="block font-bold mb-1">Nombor Plat Kereta *</label>
+                      <input type="text" required value="${cf.plate}" oninput="state.claimForm.plate=this.value;" placeholder="cth: WXY 4410" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono uppercase" />
+                    </div>
+                    <div>
+                      <label class="block font-bold mb-1">Bacaan Odometer Semasa (km) *</label>
+                      <input type="number" min="0" required value="${cf.odometerKm}" oninput="state.claimForm.odometerKm=this.value;" placeholder="cth: 85000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono" />
+                    </div>
+                    <div>
+                      <label class="block font-bold mb-1">Jenama & Model Kereta (Pilihan)</label>
+                      <input type="text" value="${cf.carModel}" oninput="state.claimForm.carModel=this.value;" placeholder="cth: Perodua Myvi / Honda City" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">
+                ${cf.joinLuckyDraw === 'Ya' ? 'Sahkan Pembelian, Servis & Jana Tiket Cabutan Bertuah' : 'Simpan Rekod Pembelian & Servis'}
+              </button>
+            </form>
+          </div>
+
+          <!-- SENARAI REKOD SERVIS KENDERAAN -->
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h3 class="txt-main text-sm font-extrabold"><i class="fa-solid fa-car-side text-cyan-700 mr-1.5"></i> Rekod Servis Kenderaan Tersimpan (${db.serviceRecords.length})</h3>
+            ${db.serviceRecords.slice().reverse().map(srv => `
+              <div class="surface-soft bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold">${srv.customerName} · <span class="font-mono text-cyan-800">${srv.plate}</span> ${srv.carModel ? `(${srv.carModel})` : ''}</div>
+                  <div class="txt-muted">Odometer: <strong>${Number(srv.odometerKm).toLocaleString()} km</strong> · Bengkel: ${srv.workshopName} · Resit: ${srv.receiptNo || '-'}</div>
+                </div>
+                ${badge(srv.joinLuckyDraw ? 'Cabutan Bertuah: Ya' : 'Servis Sahaja', srv.joinLuckyDraw ? 'emerald' : 'slate')}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function applySampleClaim(val) {
+      if (!val) return;
+      const parts = val.split('|');
+      state.claimForm.qrOrSerial = parts[0] || '';
+      state.claimForm.sirim = parts[1] || '';
+      render();
+    }
+
+    let html5QrInstance = null;
+
+    function applyScannedQRCode(decodedText) {
+      const clean = (decodedText || '').trim().toUpperCase();
+      if (!clean) return;
+      let extractedQR = clean;
+      if (clean.includes('QR=')) {
+        const m = clean.match(/QR=([A-Z0-9\-]+)/);
+        if (m) extractedQR = m[1];
+      }
+      state.claimForm.qrOrSerial = extractedQR;
+      const found = db.bottles.find(b => b.qr === extractedQR);
+      if (found && !state.claimForm.sirim) {
+        state.claimForm.sirim = found.sirim;
+      }
+      closeQRCameraScanner();
+      toast('Kod QR Diimbas!', `Kod ${extractedQR} berjaya dimasukkan ke borang.`, 'success');
+      render();
+    }
+
+    function openQRCameraScanner() {
+      const modal = document.getElementById('qrCameraModal');
+      const statusEl = document.getElementById('qrCameraStatus');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (typeof Html5Qrcode === 'undefined') {
+        statusEl.textContent = 'Pustaka kamera sedang dimuatkan. Anda juga boleh muat naik gambar QR di bawah.';
+        return;
+      }
+      statusEl.textContent = 'Mengaktifkan kamera... Sila benarkan akses kamera pada pelayar anda.';
+      setTimeout(() => {
+        try {
+          html5QrInstance = new Html5Qrcode('qrReaderBox');
+          html5QrInstance.start(
+            { facingMode: 'environment' },
+            { fps: 10, qrbox: { width: 210, height: 210 } },
+            (decodedText) => applyScannedQRCode(decodedText),
+            () => {}
+          ).then(() => {
+            statusEl.textContent = 'Kamera aktif! Halakan kotak ke kod QR pada botol.';
+          }).catch(() => {
+            statusEl.textContent = 'Kamera tidak dapat dibuka terus (mungkin disekat dalam pratonton). Gunakan pilihan "Pilih Gambar QR dari Galeri" di bawah atau buka di Netlify.';
+          });
+        } catch (err) {
+          statusEl.textContent = 'Sila pilih gambar QR dari galeri di bawah atau masukkan kod secara manual.';
+        }
+      }, 150);
+    }
+
+    function closeQRCameraScanner() {
+      const modal = document.getElementById('qrCameraModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      if (html5QrInstance) {
+        try {
+          html5QrInstance.stop().then(() => html5QrInstance.clear()).catch(() => {});
+        } catch (e) {}
+        html5QrInstance = null;
+      }
+    }
+
+    function scanQRFromImageFile(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const statusEl = document.getElementById('qrCameraStatus');
+      if (typeof Html5Qrcode === 'undefined') return;
+      statusEl.textContent = 'Membaca kod QR daripada gambar...';
+      const fileScanner = new Html5Qrcode('qrReaderBox');
+      fileScanner.scanFile(file, true)
+        .then((decodedText) => applyScannedQRCode(decodedText))
+        .catch(() => {
+          statusEl.textContent = 'Kod QR tidak dapat dikesan pada gambar tersebut. Sila cuba gambar yang lebih jelas atau taip kod QR.';
+        });
+    }
+
+    function handleCustomerClaimSubmit(e) {
+      e.preventDefault();
+      const cf = state.claimForm;
+      const qr = (cf.qrOrSerial || '').trim().toUpperCase();
+      const sirim = (cf.sirim || '').trim().toUpperCase();
+      const name = (cf.name || '').trim();
+      const phone = (cf.phone || '').trim();
+      const joinDraw = cf.joinLuckyDraw === 'Ya';
+      const wantService = Boolean(cf.wantServiceRecord);
+      const plate = wantService ? (cf.plate || '').trim().toUpperCase() : '-';
+      const odometerKm = wantService ? (parseInt(cf.odometerKm, 10) || 0) : 0;
+      const carModel = wantService ? (cf.carModel || '').trim() : '';
+
+      const b = db.bottles.find(x => x.qr === qr);
+      if (!b) {
+        toast('Kod QR Tidak Ditemui!', 'QR atau nombor siri botol tiada dalam rekod imbasan HQ.', 'error');
+        return;
+      }
+      if (b.sirim !== sirim) {
+        toast('Padanan SIRIM Tidak Sepadan!', `No. SIRIM tidak sepadan dengan ${b.qr}. Sila semak label botol.`, 'error');
+        return;
+      }
+      if (b.status === 'Terjual & Disahkan' || b.ticketId) {
+        toast('Sudah Didaftarkan!', `Botol ${b.qr} telah pun disahkan sebelum ini.`, 'error');
+        return;
+      }
+
+      const finalReceiptNo = b.receiptNo || (cf.manualReceiptNo || '').trim().toUpperCase();
+      if (!finalReceiptNo && !cf.receiptFileName) {
+        toast('Resit Diperlukan', 'Resit belum ada dalam sistem. Sila masukkan Nombor Resit atau muat naik gambar resit.', 'warning');
+        return;
+      }
+
+      const ws = getWs(b.workshopId);
+      const soldDate = b.soldAt || nowStr();
+      let ticketId = '';
+
+      if (joinDraw) {
+        ticketId = `UMR-2027-${String(db.tickets.length + 1).padStart(4, '0')}`;
+        db.tickets.push({
+          id: ticketId, qr: b.qr, sirim: b.sirim, name, phone, plate,
+          product: getProd(b.sku).short, date: nowStr(), bonus: false
+        });
+      }
+
+      b.status = 'Terjual & Disahkan';
+      b.receiptNo = finalReceiptNo || 'LAMPIRAN-RESIT';
+      b.receiptAttachment = cf.receiptFileName || '';
+      b.soldAt = soldDate;
+      b.ticketId = ticketId;
+      b.customer = { name, phone, plate, joinLuckyDraw: joinDraw, carModel, odometerKm };
+
+      if (wantService) {
+        db.serviceRecords.push({
+          id: `SRV-2026-${String(db.serviceRecords.length + 1).padStart(3, '0')}`,
+          date: nowStr(), qr: b.qr, sirim: b.sirim, sku: b.sku, quantity: 1,
+          workshopName: ws ? ws.name : 'Rakan Bengkel LUBRIMAXX',
+          receiptNo: b.receiptNo, customerName: name, phone, joinLuckyDraw: joinDraw,
+          plate, odometerKm, carModel
+        });
+      }
+
+      state.claimForm = {
+        qrOrSerial: '', sirim: '', name: '', phone: '', joinLuckyDraw: 'Ya',
+        wantServiceRecord: true, plate: '', odometerKm: '', carModel: '',
+        manualReceiptNo: '', receiptFileName: ''
+      };
+
+      saveDB(true);
+      if (joinDraw) {
+        toast('Berjaya & Tiket Dijana!', `Tiket Cabutan Bertuah ${ticketId} dijana untuk ${name}.`, 'success');
+        state.tab.pengguna = 'tiket';
+      } else {
+        toast('Rekod Disimpan!', `Rekod pembelian${wantService ? ' & servis kenderaan' : ''} berjaya disimpan.`, 'success');
+      }
+      render();
+    }
+
+    function renderPenggunaTiket() {
+      const winners = db.drawWinners || [];
+      return `
+        <div class="space-y-6">
+          <div class="surface-card bg-white border border-amber-300 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">CABUTAN BERTUAH UMRAH 2027</span>
+              <h2 class="txt-main text-xl font-black mt-1">Senarai Tiket & Keputusan Cabutan Bertuah</h2>
+              <p class="txt-muted text-xs">Setiap botol dengan padanan <strong>Siri QR + No. SIRIM</strong> sah layak menyertai cabutan bertuah.</p>
+            </div>
+            <button type="button" onclick="setTab('umrah')" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">+ Daftar Botol Baharu</button>
+          </div>
+
+          ${winners.length > 0 ? `
+            <div class="surface-card bg-white border-2 border-emerald-400 rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="txt-main text-sm font-extrabold text-emerald-800"><i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i> Keputusan Pemenang Cabutan Bertuah Rasmi (${winners.length})</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${winners.slice().reverse().map(w => `
+                  <div class="surface-soft bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 text-xs space-y-1">
+                    <div class="flex justify-between font-extrabold text-emerald-900">
+                      <span>${w.prize}</span>
+                      <span class="font-mono">${w.ticketId}</span>
+                    </div>
+                    <div class="font-black text-sm text-slate-900">${w.name} (${w.plate})</div>
+                    <div class="font-mono text-[11px] text-slate-600">QR: ${w.qr} · Dicabut: ${w.drawnAt}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${db.tickets.slice().reverse().map(t => `
+              <div class="surface-card bg-white border border-amber-300 rounded-2xl p-4 shadow-sm space-y-1.5 text-xs">
+                <div class="flex justify-between items-center">
+                  <span class="font-mono font-black text-sm text-amber-700">${t.id}</span>
+                  ${badge('SAH · QR + SIRIM', 'emerald')}
+                </div>
+                <div class="font-extrabold txt-main">${t.name} <span class="font-mono text-slate-500">(${t.plate})</span></div>
+                <div class="font-mono text-slate-600">QR: ${t.qr} ↔ SIRIM: ${t.sirim}</div>
+                <div class="txt-muted">${t.product} · ${t.date}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPenggunaMohonBengkel() {
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="txt-main text-xl font-black text-slate-900">Permohonan Rakan Bengkel Rasmi LUBRIMAXX</h2>
+            <p class="txt-muted text-xs text-slate-600">Isi borang di bawah — pasukan HQ akan menghubungi bengkel anda untuk kelulusan & penghantaran stok.</p>
+          </div>
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <form onsubmit="handlePublicApplyWorkshop(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+              <input id="pubWsName" type="text" required placeholder="Nama Bengkel *" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              <input id="pubWsOwner" type="text" required placeholder="Nama Pemilik / Pengurus *" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              <input id="pubWsPhone" type="text" required placeholder="No. HP / WhatsApp *" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              <select id="pubWsState" class="px-3.5 py-2.5 rounded-xl border border-slate-300">${STATES.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+              <input id="pubWsCity" type="text" required placeholder="Bandar / Daerah *" class="px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              <input id="pubWsRef" type="text" value="${state.refFromUrl}" placeholder="Kod Afiliat Rujukan (Pilihan)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono uppercase" />
+              <input id="pubWsAddr" type="text" required placeholder="Alamat Penuh Bengkel *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300" />
+              <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">
+                Hantar Permohonan Rakan Bengkel ke HQ
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePublicApplyWorkshop(e) {
+      e.preventDefault();
+      const name = document.getElementById('pubWsName').value.trim();
+      const owner = document.getElementById('pubWsOwner').value.trim();
+      const phone = document.getElementById('pubWsPhone').value.trim();
+      const wsState = document.getElementById('pubWsState').value;
+      const city = document.getElementById('pubWsCity').value.trim();
+      const ref = document.getElementById('pubWsRef').value.trim().toUpperCase();
+      const address = document.getElementById('pubWsAddr').value.trim();
+
+      const newId = `WS-${String(db.workshops.length + 1).padStart(2, '0')}`;
+      db.workshops.push({
+        id: newId, name, owner, ssm: '', phone, email: '', state: wsState, city, address,
+        hours: 'Isnin - Sabtu (9:00 PG - 6:00 PTG)', mapsUrl: `https://maps.google.com/?q=${encodeURIComponent(name)}`,
+        affCode: `AFF-BKL-${800 + db.workshops.length + 1}`, referredByCode: ref,
+        printerLoan: true, status: 'Menunggu Kelulusan', purchaseCount: 0,
+        commissionBalance: 0, commissionTotal: 0, salesCommission: 0, salesPoints: 0
+      });
+      saveDB(true);
+      toast('Permohonan Dihantar!', 'Permohonan anda kini berada di senarai kelulusan HQ.', 'success');
+      render();
+    }
+
+    function renderPenggunaAffiliate() {
+      const aff = db.consumerAffiliate;
+      const link = `https://poetic-dango-c7d428.netlify.app/?ref=${aff.code}`;
+      const waText = encodeURIComponent(`Salam tuan, saya ingin perkenalkan *LUBRIMAXX BUSINESS PRO* untuk bengkel tuan.\n\n5 Kelebihan Rakan Bengkel:\n- ${INCENTIVES.join('\n- ')}\n\nDaftar di pautan rujukan saya (${aff.code}): ${link}`);
+      return `
+        <div class="space-y-6">
+          <div class="surface-card bg-white border border-amber-300 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">PROGRAM AFFILIATE B2B · 5% PERTAMA / 3% ULANGAN</span>
+              <h2 class="txt-main text-lg font-black mt-1">Kod Agen Anda: ${aff.code} (${aff.name})</h2>
+              <p class="txt-muted text-xs">Perkenalkan bengkel kepada HQ — HQ urus 100% jualan & penghantaran, anda terima komisen <strong>5%</strong> & <strong>3%</strong>!</p>
+            </div>
+            <div class="flex gap-2 text-xs">
+              <button type="button" onclick="copyText('${link}','Pautan Affiliate')" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 font-bold">Salin Link</button>
+              <a href="https://wa.me/?text=${waText}" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold"><i class="fa-brands fa-whatsapp mr-1"></i> Kongsi WA</a>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="txt-muted text-xs">Baki Komisen Boleh Tuntut</div>
+              <div class="text-2xl font-black text-emerald-700 mt-1">RM ${aff.balance.toFixed(2)}</div>
+            </div>
+            <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4">
+              <div class="txt-muted text-xs">Jumlah Komisen Terkumpul</div>
+              <div class="text-2xl font-black text-amber-700 mt-1">RM ${aff.totalEarned.toFixed(2)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * MASTER RENDER
+     *************************************************************************/
+    function render() {
+      try {
+        const r = state.role;
+        const activeTab = state.tab[r];
+
+        document.getElementById('roleBar').innerHTML = ROLES.map(item => {
+          const isAct = item.id === r;
+          return `
+            <button type="button" onclick="setRole('${item.id}')"
+              class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition ${isAct ? item.activeCls : 'bg-slate-200/80 hover:bg-slate-300 text-slate-800'}">
+              <i class="fa-solid ${item.icon}"></i>
+              <span>${item.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        const menus = MENUS[r] || [];
+        document.getElementById('desktopNav').innerHTML = `
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 px-3 pt-1 pb-2">
+            Menu ${ROLES.find(x => x.id === r).label}
+          </div>
+          ${menus.map(m => {
+            const isAct = m.id === activeTab;
+            return `
+              <button type="button" onclick="setTab('${m.id}')"
+                class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition ${isAct ? 'bg-amber-500 text-slate-950 font-extrabold shadow-sm' : 'text-slate-700 hover:bg-slate-100'}">
+                <i class="fa-solid ${m.icon} w-4 text-center"></i>
+                <span>${m.label}</span>
+              </button>
+            `;
+          }).join('')}
+        `;
+
+        document.getElementById('mobileNav').innerHTML = `
+          <div class="flex items-center justify-around gap-1 overflow-x-auto no-scrollbar">
+            ${menus.map(m => {
+              const isAct = m.id === activeTab;
+              return `
+                <button type="button" onclick="setTab('${m.id}')"
+                  class="shrink-0 flex flex-col items-center justify-center px-3 py-1.5 rounded-xl text-[11px] font-bold ${isAct ? 'bg-amber-500 text-slate-950 font-extrabold' : 'text-slate-600'}">
+                  <i class="fa-solid ${m.icon} text-sm mb-0.5"></i>
+                  <span class="whitespace-nowrap">${m.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        const main = document.getElementById('mainArea');
+        if (r === 'hq') main.innerHTML = renderHQ();
+        else if (r === 'bengkel') main.innerHTML = renderBengkel();
+        else main.innerHTML = renderPengguna();
+      } catch (err) {
+        document.getElementById('mainArea').innerHTML = `<div class="p-4 rounded-xl bg-red-100 text-red-800 text-xs font-bold">Ralat: ${err.message}</div>`;
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => { initThemeAndUrl(); render(); });
+    } else {
+      initThemeAndUrl();
+      render();
+    }
+  </script>
+</body>
+</html>
